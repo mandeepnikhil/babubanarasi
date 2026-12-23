@@ -610,7 +610,7 @@ const SHOP = {
           <p>${copy[2]}</p>
           <a class="btn btn-maroon" href="${link}" target="_blank" rel="noopener">${copy[3]}</a>
           ${user ? `<a class="co-back" href="account.html">See your orders</a>` : ""}
-          <a class="co-back" href="index.html">Back to Babu Banarasi</a>
+          <a class="co-back" href="/">Back to Babu Banarasi</a>
         </div>`;
       scrollTo({ top: 0, behavior: "smooth" });
     };

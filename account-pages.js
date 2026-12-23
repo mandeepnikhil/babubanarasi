@@ -359,7 +359,7 @@
       if (!error) history.replaceState(null, "", "account.html");
     });
 
-    $("#sign-out").addEventListener("click", async () => { await window.BB_AUTH.signOut(); location.replace("index.html"); });
+    $("#sign-out").addEventListener("click", async () => { await window.BB_AUTH.signOut(); location.replace("/"); });
   }
 
   if (page === "login") initLogin();
