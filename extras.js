@@ -91,19 +91,38 @@
         if (wrong && !bad) bad = x;
       });
       const note = $(".form-status", form);
-      if (bad) { note.textContent = `Please check "${bad.dataset.label}".`; bad.focus(); return; }
+      form.querySelectorAll(".field-err").forEach((x) => x.remove());
+      if (bad) {
+        // Say it next to the field, where the visitor is looking
+        const say = bad.type === "date" ? (bad.value ? "Please choose today or a later date." : "Please choose a date.") : bad.value.trim() ? "Please check this." : "Please fill this in.";
+        bad.insertAdjacentHTML("afterend", `<span class="field-err" role="alert">${say}</span>`);
+        note.textContent = ""; bad.focus(); return;
+      }
       const val = (x) => (x.type === "date" && x.value ? day(new Date(x.value + "T06:00:00+05:30"), { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : x.value.trim());
-      const link = wa([`Namaste Babu Banarasi! ${form.dataset.intro}`, ...fields.filter((x) => x.value.trim()).map((x) => `${x.dataset.label}: ${val(x)}`)].join("\n"));
+      const link = wa([`Namaste Babu Banarasi! ${form.dataset.intro}`, ...fields.filter((x) => x.value.trim()).map((x) => `${x.dataset.label}: ${val(x)}`), ...(form.querySelector("[data-nodate]")?.checked ? ["Preferred date: not decided yet"] : [])].join("\n"));
       window.BB_TRACK?.("Lead", { name: form.dataset.intro });
       window.open(link, "_blank", "noopener");
       note.innerHTML = `WhatsApp has opened with your request. Press send there, and we'll confirm with you. <a href="${esc(link)}" target="_blank" rel="noopener">Didn't open? Tap here.</a>`;
     });
   });
-  // "Request this" links choose the experience in the form for you
-  document.querySelectorAll("[data-pick]").forEach((a) => a.addEventListener("click", () => {
-    const s = $("#book-form")?.elements.what;
-    if (s) s.value = a.dataset.pick;
+  // "I don't have a date yet" switches the date off
+  document.querySelectorAll("[data-nodate]").forEach((c) => c.addEventListener("change", () => {
+    const d = c.form.elements.date;
+    d.disabled = c.checked; d.required = !c.checked;
+    if (c.checked) { d.value = ""; d.classList.remove("invalid"); d.parentElement.querySelector(".field-err")?.remove(); }
   }));
+  // "Request a date" links choose the experience and name it at the top of the form
+  const what = $("#book-form")?.elements.what, title = $("#book-title");
+  if (what && title) {
+    const name = () => (title.textContent = `Request: ${what.value}`);
+    what.addEventListener("change", name);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest?.("[data-pick]");
+      if (!a) return;
+      what.value = a.dataset.pick; name();
+      setTimeout(() => title.focus({ preventScroll: true }), 0);
+    });
+  }
 
   /* ---------- Events ---------- */
   const list = $("#events-list");

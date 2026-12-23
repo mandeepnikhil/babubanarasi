@@ -76,7 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
   <link rel="stylesheet" href="shop.css?v=10" />
 </head>
 <body data-page="experiences">
@@ -148,6 +148,10 @@
           <p data-hi="हम आपको वह बनारस दिखाएँगे जिसे हम जानते हैं: हमारे माँझी, हमारे बुनकर, बनारस घराने के संगीतकार, और सारनाथ की शांति।">We'll take you to the Banaras we know: our boatmen, our weavers, the musicians of the Banaras Gharana, and the quiet of Sarnath.</p>
         </header>
 
+        <nav class="jump" aria-label="On this page">
+          <a href="#near-me" data-hi="अभी मेरे पास">What's near me now</a><a href="#plan" data-hi="मेरे दिनों की योजना">Plan my days</a><a href="#khana" data-hi="क्या खाएँ">What to eat</a><a href="#festivals" data-hi="त्योहार">Festivals</a><a href="#ghats" data-hi="घाट">Ghats</a><a href="#sarnath" data-hi="सारनाथ">Sarnath</a>
+        </nav>
+
         <div class="exp-grid">
           <article class="exp exp-tall" data-search="Experiences" id="private-sunrise-boat">
             <img src="images/boat-sunrise.jpg" alt="Wooden boats on the Ganga at dawn" loading="lazy" width="1400" height="883" />
@@ -155,7 +159,7 @@
               <span class="exp-tag">Dawn on the Ganga</span>
               <h3>Private Sunrise Boat</h3>
               <p>A wooden boat from Assi to Manikarnika, past the old ghats, with a local storyteller and kulhad chai.</p>
-              <a class="exp-book" href="#book" data-pick="Private Sunrise Boat">Request a date →</a>
+              <a class="exp-book" href="#book-form" data-pick="Private Sunrise Boat">Request a date →</a>
             </div>
           </article>
           <article class="exp" data-search="Experiences" id="aarti-assisted-darshan">
@@ -164,7 +168,7 @@
               <span class="exp-tag">Evening</span>
               <h3>Aarti &amp; Assisted Darshan</h3>
               <p>Good seats for the aarti, and trusted escorts for Kashi Vishwanath and Kal Bhairav.</p>
-              <a class="exp-book" href="#book" data-pick="Aarti &amp; Assisted Darshan">Request a date →</a>
+              <a class="exp-book" href="#book-form" data-pick="Aarti &amp; Assisted Darshan">Request a date →</a>
             </div>
           </article>
           <article class="exp" data-search="Experiences" id="inside-a-weaver-s-home">
@@ -173,7 +177,7 @@
               <span class="exp-tag">Craft</span>
               <h3>Inside a Weaver's Home</h3>
               <p>Sit beside a master weaver in Madanpura and watch silk turn into a saree.</p>
-              <a class="exp-book" href="#book" data-pick="Inside a Weaver's Home">Request a date →</a>
+              <a class="exp-book" href="#book-form" data-pick="Inside a Weaver's Home">Request a date →</a>
             </div>
           </article>
           <article class="exp" data-search="Experiences" id="subah-e-banaras-yoga">
@@ -182,7 +186,7 @@
               <span class="exp-tag">Morning</span>
               <h3>Subah-e-Banaras &amp; Yoga</h3>
               <p>The morning ragas at Assi Ghat, then yoga on a quiet terrace and chai in a kulhad.</p>
-              <a class="exp-book" href="#book" data-pick="Subah-e-Banaras &amp; Yoga">Request a date →</a>
+              <a class="exp-book" href="#book-form" data-pick="Subah-e-Banaras &amp; Yoga">Request a date →</a>
             </div>
           </article>
           <article class="exp exp-tall" data-search="Experiences" id="old-city-food-trail">
@@ -191,7 +195,7 @@
               <span class="exp-tag">Food</span>
               <h3>Old City Food Trail</h3>
               <p>Kachori-jalebi at dawn, chaat at dusk, lassi in between, through the gallis of Chowk.</p>
-              <a class="exp-book" href="#book" data-pick="Old City Food Trail">Request a date →</a>
+              <a class="exp-book" href="#book-form" data-pick="Old City Food Trail">Request a date →</a>
             </div>
           </article>
           <article class="exp" data-search="Experiences" id="sitar-tabla-baithak">
@@ -200,7 +204,7 @@
               <span class="exp-tag">Music</span>
               <h3>Sitar &amp; Tabla Baithak</h3>
               <p>An intimate rooftop recital by musicians of the Banaras Gharana.</p>
-              <a class="exp-book" href="#book" data-pick="Sitar &amp; Tabla Baithak">Request a date →</a>
+              <a class="exp-book" href="#book-form" data-pick="Sitar &amp; Tabla Baithak">Request a date →</a>
             </div>
           </article>
           <article class="exp" data-search="Experiences" id="buddhist-heritage-meditation">
@@ -209,10 +213,12 @@
               <span class="exp-tag">Sarnath</span>
               <h3>Buddhist Heritage &amp; Meditation</h3>
               <p>The Dhamek Stupa, the Ashoka Lion Capital, and quiet hours at the monasteries.</p>
-              <a class="exp-book" href="#book" data-pick="Buddhist Heritage &amp; Meditation">Request a date →</a>
+              <a class="exp-book" href="#book-form" data-pick="Buddhist Heritage &amp; Meditation">Request a date →</a>
             </div>
           </article>
         </div>
+
+        <p class="exp-note">Prices depend on your date and group, so we send you the price first. Nothing is booked or charged until you say yes.</p>
 
         <div class="center mt">
           <a class="btn btn-maroon" data-wa="Namaste Babu Banarasi! I'm planning a trip to Varanasi. Could you help me with experiences?" href="#contact" data-hi="बनारस में मेरे दिन प्लान करें">Plan my days in Banaras</a>
@@ -233,20 +239,21 @@
         </div>
 
         <form class="enquiry request" id="book-form" data-intro="I'd like to book an experience." novalidate>
-          <p class="form-title">Request a date</p>
+          <p class="form-title" id="book-title" tabindex="-1">Request a date</p>
           <label>Experience
             <select name="what" data-label="Experience"><option>Private Sunrise Boat</option><option>Aarti &amp; Assisted Darshan</option><option>Inside a Weaver's Home</option><option>Subah-e-Banaras &amp; Yoga</option><option>Old City Food Trail</option><option>Sitar &amp; Tabla Baithak</option><option>Buddhist Heritage &amp; Meditation</option><option>A Banarasi cooking morning</option><option>A few of these together</option></select>
           </label>
           <label>Preferred date
             <input type="date" name="date" data-label="Preferred date" required />
           </label>
+          <label class="check"><input type="checkbox" data-nodate /> I don't have a date yet</label>
           <label>How many people
             <input type="number" name="people" data-label="People" min="1" max="50" value="2" inputmode="numeric" required />
           </label>
           <label>Your name
             <input type="text" name="name" data-label="Name" required autocomplete="name" />
           </label>
-          <label>Anything else <span class="opt">(optional)</span>
+          <label>Anything else (optional)
             <textarea name="note" data-label="Details" rows="3" placeholder="e.g. two elders who can't climb many steps"></textarea>
           </label>
           <button type="submit" class="btn btn-maroon btn-full">Request on WhatsApp</button>
@@ -367,7 +374,7 @@
           <h2 data-hi="अब कहाँ चलें?">Where to next?</h2>
           <p data-hi="बताइए आप कहाँ हैं, हम पास की अगली जगह बताएँगे।">Tell us where you are and we'll suggest what's close by and usually open now. Your location stays on your phone; we never see it.</p>
           <div class="near-ask">
-            <button type="button" class="btn btn-gold" id="near-go">Use my location</button>
+            <button type="button" class="btn btn-maroon" id="near-go">Use my location</button>
             <label for="near-pick">or I'm at</label>
             <select id="near-pick"><option value="">Choose a place</option></select>
           </div>
@@ -397,17 +404,19 @@
         <p class="season-line" id="season-line">In season now in Banaras: kachori, chaat and paan, as always.</p>
 
         <ul class="menu">
-          <li class="dish" data-season="11,12,1,2" data-search="Experiences" id="malaiyo"><div class="dish-head"><h3>Malaiyo</h3><span lang="hi">मलइयो</span><em class="dish-when">Nov – Feb</em></div><p>Milk left out under the winter dew, then whisked into a cloud with saffron and pistachio. Gone by mid-morning, and made only in the cold months.</p></li>
-          <li class="dish" data-season="all" data-search="Experiences" id="kachori-jalebi"><div class="dish-head"><h3>Kachori &amp; jalebi</h3><span lang="hi">कचौड़ी-जलेबी</span><em class="dish-when">Every morning</em></div><p>The Banarasi breakfast: puffed kachoris with a spicy potato sabzi, then jalebi hot from the kadhai.</p></li>
-          <li class="dish" data-season="all" data-search="Experiences" id="tamatar-chaat"><div class="dish-head"><h3>Tamatar chaat</h3><span lang="hi">टमाटर चाट</span><em class="dish-when">Every evening</em></div><p>Tomatoes cooked down with potato, ginger and spices, topped with crushed namak-para and a sweet syrup. You won't find it like this anywhere else.</p></li>
-          <li class="dish" data-season="11,12,1,2" data-search="Experiences" id="choora-matar"><div class="dish-head"><h3>Choora matar</h3><span lang="hi">चूड़ा मटर</span><em class="dish-when">Winter</em></div><p>Flattened rice tossed with fresh green peas, ghee and a little sugar, when the winter peas are at their sweetest.</p></li>
-          <li class="dish" data-season="all" data-search="Experiences" id="launglata"><div class="dish-head"><h3>Launglata</h3><span lang="hi">लौंगलता</span><em class="dish-when">All year</em></div><p>A crisp pastry filled with khoya, sealed shut with a single clove and soaked in syrup.</p></li>
+          <li class="dish" data-season="11,12,1,2" data-search="Experiences" id="malaiyo"><div class="dish-head"><h3>Malaiyo</h3><span lang="hi">मलइयो</span><em class="dish-when">Nov – Feb</em></div><p>Milk left out under the winter dew, then whisked into a cloud with saffron and pistachio. Gone by mid-morning, and made only in the cold months.</p><p class="dish-where">Known for it: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Shreeji+Sweets+Chaukhamba%2C+Varanasi">Shreeji Sweets</a> and <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Markandey+Sardar+malaiyo%2C+Varanasi">Markandey Sardar</a>, around Chaukhamba</p></li>
+          <li class="dish" data-season="all" data-search="Experiences" id="kachori-jalebi"><div class="dish-head"><h3>Kachori &amp; jalebi</h3><span lang="hi">कचौड़ी-जलेबी</span><em class="dish-when">Every morning</em></div><p>The Banarasi breakfast: puffed kachoris with a spicy potato sabzi, then jalebi hot from the kadhai.</p><p class="dish-where">Known for it: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Ram+Bhandar+Thatheri+Bazaar%2C+Varanasi">Ram Bhandar</a>, Thatheri Bazaar, and <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Chachi+ki+Kachori+Lanka%2C+Varanasi">Chachi ki Kachori</a>, Lanka</p></li>
+          <li class="dish" data-season="all" data-search="Experiences" id="tamatar-chaat"><div class="dish-head"><h3>Tamatar chaat</h3><span lang="hi">टमाटर चाट</span><em class="dish-when">Every evening</em></div><p>Tomatoes cooked down with potato, ginger and spices, topped with crushed namak-para and a sweet syrup. You won't find it like this anywhere else.</p><p class="dish-where">Known for it: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Kashi+Chat+Bhandar+Godowlia%2C+Varanasi">Kashi Chat Bhandar</a>, Godowlia, and <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Deena+Chat+Bhandar+Luxa+Road%2C+Varanasi">Deena Chat Bhandar</a>, Luxa Road</p></li>
+          <li class="dish" data-season="11,12,1,2" data-search="Experiences" id="choora-matar"><div class="dish-head"><h3>Choora matar</h3><span lang="hi">चूड़ा मटर</span><em class="dish-when">Winter</em></div><p>Flattened rice tossed with fresh green peas, ghee and a little sugar, when the winter peas are at their sweetest.</p><p class="dish-where">Known for it: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Deena+Chat+Bhandar+Luxa+Road%2C+Varanasi">Deena Chat Bhandar</a>, Luxa Road</p></li>
+          <li class="dish" data-season="all" data-search="Experiences" id="launglata"><div class="dish-head"><h3>Launglata</h3><span lang="hi">लौंगलता</span><em class="dish-when">All year</em></div><p>A crisp pastry filled with khoya, sealed shut with a single clove and soaked in syrup.</p><p class="dish-where">Known for it: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Rajbandhu+sweets%2C+Varanasi">Shri Rajbandhu</a></p></li>
           <li class="dish" data-season="all" data-search="Experiences" id="rabri"><div class="dish-head"><h3>Rabri</h3><span lang="hi">रबड़ी</span><em class="dish-when">All year</em></div><p>Milk simmered for hours until it gathers into soft layers of cream, served cold in a kulhad.</p></li>
-          <li class="dish" data-season="3,4,5,6" data-search="Experiences" id="thandai"><div class="dish-head"><h3>Thandai</h3><span lang="hi">ठंडाई</span><em class="dish-when">Holi to summer</em></div><p>Chilled milk ground with almonds, fennel, rose and black pepper. Poured by the bucket at Holi and Mahashivratri.</p></li>
-          <li class="dish" data-season="4,5,6,7,8,9" data-search="Experiences" id="kulhad-lassi"><div class="dish-head"><h3>Kulhad lassi</h3><span lang="hi">कुल्हड़ लस्सी</span><em class="dish-when">The warm months</em></div><p>Thick curd churned by hand, topped with a layer of malai, served in a clay cup that goes back to the earth.</p></li>
+          <li class="dish" data-season="3,4,5,6" data-search="Experiences" id="thandai"><div class="dish-head"><h3>Thandai</h3><span lang="hi">ठंडाई</span><em class="dish-when">Holi to summer</em></div><p>Chilled milk ground with almonds, fennel, rose and black pepper. Poured by the bucket at Holi and Mahashivratri.</p><p class="dish-where">Known for it: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Badal+Thandai+Godowlia%2C+Varanasi">Badal Thandai</a> and <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Baba+Thandai+Godowlia%2C+Varanasi">Baba Thandai</a>, Godowlia</p></li>
+          <li class="dish" data-season="4,5,6,7,8,9" data-search="Experiences" id="kulhad-lassi"><div class="dish-head"><h3>Kulhad lassi</h3><span lang="hi">कुल्हड़ लस्सी</span><em class="dish-when">The warm months</em></div><p>Thick curd churned by hand, topped with a layer of malai, served in a clay cup that goes back to the earth.</p><p class="dish-where">Known for it: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Blue+Lassi+Kachori+Gali%2C+Varanasi">Blue Lassi</a>, near Manikarnika Ghat, and <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Pahalwan+Lassi+Lanka%2C+Varanasi">Pahalwan Lassi</a>, Lanka</p></li>
           <li class="dish" data-season="6,7" data-search="Experiences" id="langda-aam"><div class="dish-head"><h3>Langda aam</h3><span lang="hi">लंगड़ा आम</span><em class="dish-when">June – July</em></div><p>Banaras's own mango, still green-skinned when ripe, sweet and almost fibreless. It carries a GI tag.</p></li>
-          <li class="dish" data-season="all" data-search="Experiences" id="banarasi-paan"><div class="dish-head"><h3>Banarasi paan</h3><span lang="hi">बनारसी पान</span><em class="dish-when">After every meal</em></div><p>Betel leaf folded with gulkand, fennel and katha. It carries a GI tag, and the city has a paanwala on every corner.</p></li>
+          <li class="dish" data-season="all" data-search="Experiences" id="banarasi-paan"><div class="dish-head"><h3>Banarasi paan</h3><span lang="hi">बनारसी पान</span><em class="dish-when">After every meal</em></div><p>Betel leaf folded with gulkand, fennel and katha. It carries a GI tag, and the city has a paanwala on every corner.</p><p class="dish-where">Known for it: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Keshav+Tambul+Bhandar+Lanka%2C+Varanasi">Keshav Tambul Bhandar</a>, Lanka</p></li>
         </ul>
+
+        <p class="dish-note">These are well-known names, not paid listings. Shops move and hours change, so check the map before you set out.</p>
 
         <!-- Cooking class -->
         <div class="cook">
@@ -680,7 +689,7 @@
               <option>Something else</option>
             </select>
           </label>
-          <label>Dates or details <span class="opt">(optional)</span>
+          <label>Dates or details (optional)
             <textarea name="message" rows="3" placeholder="e.g. 3 nights in December, 2 adults, a sunrise boat"></textarea>
           </label>
           <button type="submit" class="btn btn-maroon btn-full" data-hi="व्हाट्सऐप पर भेजें">Send on WhatsApp</button>
@@ -724,12 +733,12 @@
 
   <script src="config.js?v=10"></script>
   <script src="ads.js?v=3"></script>
-  <script src="visits.js?v=1"></script>
+  <script src="visits.js?v=2"></script>
   <script src="auth.js?v=5"></script>
   <script src="shop.js?v=13"></script>
   <script src="script.js?v=13"></script>
-  <script src="plan.js?v=1"></script>
-  <script src="extras.js?v=2"></script>
-  <script src="interactions.js?v=6"></script>
+  <script src="plan.js?v=2"></script>
+  <script src="extras.js?v=3"></script>
+  <script src="interactions.js?v=7"></script>
 </body>
 </html>

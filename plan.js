@@ -16,12 +16,12 @@
       plan: [["Your day", [
         ["5:00 am", "Subah-e-Banaras at Assi Ghat", "1 hour", [0, 0], "Chants, a morning raga and the dawn aarti."],
         ["6:15 am", "Sunrise boat, Assi to Dashashwamedh", "1 to 1.5 hours", [200, 500], "Shared boat. A private one costs more: agree the price before you board."],
-        ["8:00 am", "Kachori and jalebi in the galis", "45 min", [60, 150], "Eat where the queue is."],
+        ["8:00 am", "Kachori and jalebi in the galis", "45 min", [60, 150], "Eat where the queue is. Ram Bhandar in Thatheri Bazaar is the famous one."],
         ["9:00 am", "Kashi Vishwanath darshan", "1.5 to 3 hours", [0, 300], "Free in the general queue. Paid Sugam Darshan is shorter. No phones or bags inside."],
         ["12:30 pm", "Lunch and a rest", "1.5 hours", [200, 500], "Sit down. You've been up since four."],
         ["2:30 pm", "Sarnath: Dhamek Stupa and museum", "2.5 hours with travel", [200, 450], "Auto both ways plus entry. The museum is closed on Fridays."],
         ["5:30 pm", "Ganga aarti at Dashashwamedh", "1.5 hours", [0, 0], "Begins soon after sunset. Come 45 minutes early."],
-        ["7:30 pm", "Tamatar chaat, then a paan", "1 hour", [100, 250], "Around Godowlia, on foot."],
+        ["7:30 pm", "Tamatar chaat, then a paan", "1 hour", [100, 250], "Around Godowlia, on foot. Kashi Chat Bhandar and Deena Chat Bhandar are the best-known names."],
       ]]],
     },
     {
@@ -87,15 +87,15 @@
 
   // Straight-line positions, good enough for "what's close". Directions open in Google Maps by name.
   const PLACES = [
-    { n: "Assi Ghat", at: [25.28904, 83.00697], h: [[4.5, 21]], best: [4.5, 7], d: "45 min", c: [0, 0], x: "Subah-e-Banaras at dawn, chai and conversation by evening." },
+    { n: "Assi Ghat", at: [25.28904, 83.00697], h: [[4.5, 21]], best: [4.5, 7], d: "45 min", c: [0, 0], x: "Subah-e-Banaras at dawn, chai and conversation by evening.", eat: "Pappu ki Adi for chai and debate" },
     { n: "Tulsi Ghat", at: [25.29024, 83.00634], h: [[5, 20]], d: "20 min", c: [0, 0], x: "Where Tulsidas is said to have written much of the Ramcharitmanas." },
     { n: "Chet Singh Ghat", at: [25.29522, 83.00712], h: [[5, 19]], d: "20 min", c: [0, 0], x: "A riverside fort, and a quiet stretch of steps." },
     { n: "Darbhanga Ghat", at: [25.30522, 83.00954], h: [[5, 20]], d: "15 min", c: [0, 0], x: "One of the most striking facades on the river." },
-    { n: "Dashashwamedh Ghat", at: [25.3070, 83.0103], h: [[5, 21.5]], best: [17, 19.5], d: "1 to 1.5 hours", c: [0, 0], x: "The evening Ganga aarti begins here soon after sunset." },
+    { n: "Dashashwamedh Ghat", at: [25.3070, 83.0103], h: [[5, 21.5]], best: [17, 19.5], d: "1 to 1.5 hours", c: [0, 0], x: "The evening Ganga aarti begins here soon after sunset.", eat: "Kashi Chat Bhandar in Godowlia for tamatar chaat" },
     { n: "Man Mandir Ghat", at: [25.3077, 83.0107], h: [[6, 18]], d: "30 min", c: [0, 0], x: "Raja Man Singh's palace above the steps. The observatory inside has a separate ticket." },
-    { n: "Kashi Vishwanath Temple", at: [25.31082, 83.01067], h: [[4, 22]], d: "1.5 to 3 hours", c: [0, 300], x: "Free in the general queue. Leave phones and bags in a locker." },
+    { n: "Kashi Vishwanath Temple", at: [25.31082, 83.01067], h: [[4, 22]], d: "1.5 to 3 hours", c: [0, 300], x: "Free in the general queue. Leave phones and bags in a locker.", eat: "Blue Lassi in Kachori Gali" },
     { n: "Scindia Ghat", at: [25.31206, 83.01543], h: [[5, 19]], d: "20 min", c: [0, 0], x: "Look for the Shiva temple leaning into the water." },
-    { n: "Thatheri Bazaar", at: [25.3137, 83.0125], h: [[7, 20]], best: [7, 10], d: "1 hour", c: [60, 200], x: "Brass, sweets, and kachori-jalebi in the morning." },
+    { n: "Thatheri Bazaar", at: [25.3137, 83.0125], h: [[7, 20]], best: [7, 10], d: "1 hour", c: [60, 200], x: "Brass, sweets, and kachori-jalebi in the morning.", eat: "Ram Bhandar for kachori and jalebi, mornings" },
     { n: "Panchganga Ghat", at: [25.31502, 83.01798], h: [[5, 19]], d: "30 min", c: [0, 0], x: "Where five rivers are said to meet." },
     { n: "Kal Bhairav Temple", at: [25.3178, 83.0146], h: [[5, 13], [16.5, 21]], d: "45 min", c: [0, 0], x: "The guardian of the city." },
     { n: "Namo Ghat", at: [25.32505, 83.0346], h: [[6, 21]], d: "45 min", c: [0, 0], x: "The new northern ghat, with wide steps and giant folded hands." },
@@ -114,6 +114,13 @@
   const wa = (text) => `https://wa.me/${SITE.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
   /* ---------- Pick your pace ---------- */
+  // Stops we host ourselves lead to the request form with the experience already chosen (names match the form's list)
+  const HOSTED = [[/weaver/i, "Inside a Weaver's Home"], [/baithak/i, "Sitar & Tabla Baithak"], [/cook/i, "A Banarasi cooking morning"]];
+  const price = (n, c) => {
+    if (c) return `<span>${cost(c)}</span>`;
+    const h = HOSTED.find(([re]) => re.test(n));
+    return `<span><a href="#book-form"${h ? ` data-pick="${h[1].replace("&", "&amp;")}"` : ""}>Request a date</a></span>`;
+  };
   const box = $("#plan-out"), tabs = $("#plan-tabs");
   function showStyle(id) {
     const s = STYLES.find((x) => x.id === id) || STYLES[0];
@@ -121,17 +128,18 @@
     const priced = s.plan.flatMap(([, stops]) => stops).filter((x) => x[3]);
     const lo = priced.reduce((t, x) => t + x[3][0], 0), hi = priced.reduce((t, x) => t + x[3][1], 0);
     const hosted = s.plan.some(([, stops]) => stops.some((x) => !x[3]));
+    const wide = innerWidth > 860; // on a phone, later days start folded
     box.innerHTML = `
       <div class="pl-sum">
         <p><span>Pace</span>${s.pace}</p>
         <p><span>Good for</span>${s.who}</p>
         <p><span>Per person, about</span><strong>${inr(lo)} to ${inr(hi)}</strong>${hosted ? " plus our hosted visits" : ""}</p>
       </div>
-      ${s.plan.map(([title, stops]) => `
-        <h3 class="pl-day">${title}</h3>
+      ${s.plan.map(([title, stops], i) => `
+        <details class="pl-daybox"${i === 0 || wide ? " open" : ""}><summary><h3 class="pl-day">${title}</h3></summary>
         <ol class="pl-stops">${stops.map(([t, n, d, c, x]) => `
-          <li><p class="pl-t">${t}</p><div><h4>${n}</h4>${x ? `<p>${x}</p>` : ""}</div><p class="pl-f"><span>${d}</span><span>${cost(c)}</span></p></li>`).join("")}
-        </ol>`).join("")}
+          <li><p class="pl-t">${t}</p><div><h4>${n}</h4>${x ? `<p>${x}</p>` : ""}</div><p class="pl-f"><span>${d}</span>${price(n, c)}</p></li>`).join("")}
+        </ol></details>`).join("")}
       <div class="pl-carry"><h3>Carry with you</h3><ul>${s.carry.map((x) => `<li>${x}</li>`).join("")}</ul></div>
       <p class="pl-note">Times follow the sun, so they shift through the year. Costs are our estimate in rupees for Indian visitors and leave out your stay. Entry fees are higher for foreign visitors. Please check prices on the day.</p>
       <a class="btn btn-maroon" target="_blank" rel="noopener" href="${wa(`Namaste Babu Banarasi! I like the "${s.name}" plan (${s.days}) on your website. Could you help me plan it?\nMy dates: `)}">Plan this with us</a>`;
@@ -172,39 +180,70 @@
   const now = () => { const t = new Date(Date.now() + 19800000); return { h: t.getUTCHours() + t.getUTCMinutes() / 60, day: t.getUTCDay() }; };
   const isOpen = (p, t) => !(p.shut || []).includes(t.day) && p.h.some(([a, b]) => t.h >= a && t.h < b - 0.25);
 
-  let from = null, fromName = "";
+  const clock = (h) => { const m = Math.round((h % 1) * 60), H = Math.floor(h) % 24; return `${H % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${H < 12 ? "am" : "pm"}`; };
+  const atBest = (p, t) => p.best && t.h >= p.best[0] && t.h < p.best[1] && isOpen(p, t);
+  // "Usually open till 8 pm", or when it next opens
+  const hours = (p, t) => {
+    if (isOpen(p, t)) return `Usually open till ${clock(p.h.find(([a, b]) => t.h >= a && t.h < b)[1])}`;
+    const shut = (d) => (p.shut || []).includes(d % 7);
+    const later = !shut(t.day) && p.h.find(([a]) => a > t.h);
+    if (later) return `Opens around ${clock(later[0])}`;
+    return `Opens ${shut(t.day + 1) ? "the day after tomorrow" : "tomorrow"}, around ${clock(p.h[0][0])}`;
+  };
+
+  let from = null, fromName = "", count = 3;
+  const START = ["Assi Ghat", "Dashashwamedh Ghat", "Kashi Vishwanath Temple", "Dhamek Stupa, Sarnath"];
+  const showStart = () => {
+    out.innerHTML = `<div class="near-start"><p>Popular starting points</p>${START.map((n) => `<button type="button" data-from="${n}">${n.replace(" Temple", "").replace("Dhamek Stupa, ", "")}</button>`).join("")}</div>`;
+  };
   function showNear() {
-    if (!from) return;
+    if (!from) return showStart();
     const t = now();
     const all = PLACES.filter((p) => p.n !== fromName && !seen.has(p.n)).map((p) => ({ ...p, km: km(from, p.at) * 1.3 })).filter((p) => p.km > 0.08);
     const open = all.filter((p) => isOpen(p, t));
     // Nearest first, with a nudge for places that are at their best right now
-    const rank = (p) => p.km - (p.best && t.h >= p.best[0] && t.h < p.best[1] ? 1 : 0);
-    const next = (open.length ? open : all).sort((a, b) => rank(a) - rank(b)).slice(0, 3);
-    const again = seen.size ? `<button type="button" class="near-reset">Start again: forget the ${seen.size} I've seen</button>` : "";
-    if (!next.length) { msg.textContent = "You've seen everything on our list."; out.innerHTML = again; return; }
+    const rank = (p) => p.km - (atBest(p, t) ? 1 : 0);
+    const sorted = (open.length ? open : all).sort((a, b) => rank(a) - rank(b)), next = sorted.slice(0, count);
+    const names = [...seen];
+    const trail = names.length ? `<p class="near-seen">Seen so far: ${names.join(", ")}. <button type="button" data-undo>Undo last</button> <button type="button" class="near-reset">Clear all</button></p>` : "";
+    const q = (w) => `https://www.google.com/maps/search/${encodeURIComponent(fromName ? `${w} near ${fromName}, Varanasi` : `${w} near me`)}`;
+    const needs = `<p class="near-needs"><span>Need something else ${fromName ? `near ${fromName}` : "nearby"}?</span>${[["Food", "restaurants"], ["Chai", "tea stall"], ["Toilets", "public toilet"], ["ATM", "ATM"], ["Pharmacy", "pharmacy"]].map(([l, w]) => `<a target="_blank" rel="noopener" href="${q(w)}">${l}</a>`).join("")}</p>`;
+    const here = PLACES.find((p) => p.n === fromName)?.eat;
+    const local = here ? `<p class="near-eat">While you're here: ${here}.</p>` : "";
+    if (!next.length) { msg.textContent = all.length ? "Nothing else is open just now." : "You've seen everything on our list."; out.innerHTML = trail + needs; return; }
     msg.textContent = open.length
-      ? `Usually open now, closest to ${fromName || "you"}:`
-      : `Most places are closed at this hour. Closest to ${fromName || "you"} for the morning:`;
-    out.innerHTML = `<ol class="near-list">${next.map((p) => {
+      ? `It's ${clock(Math.floor(t.h * 12) / 12)} in Banaras. Usually open now, closest to ${fromName || "you"}:`
+      : `Most places are closed at this hour. Closest to ${fromName || "you"} for later:`;
+    out.innerHTML = `${local}<ol class="near-list">${next.map((p) => {
       const walk = p.km <= 2.5;
       const far = p.km < 0.95 ? `${Math.max(1, Math.round(p.km * 10)) * 100} m` : `${p.km.toFixed(1)} km`;
       return `<li>
-        <p class="near-far">About ${far} · ${walk ? `${Math.max(2, Math.round(p.km * 15))} min walk` : "take an auto"}</p>
-        <h3>${p.n}</h3><p>${p.x}</p>
+        <p class="near-far">${walk ? `${Math.max(2, Math.round(p.km * 15))} min walk` : "Take an auto"} · about ${far}</p>
+        <h3>${p.n}</h3>
+        <p class="near-open">${atBest(p, t) ? "<strong>Best time to go is now.</strong> " : ""}${hours(p, t)}</p>
+        <p>${p.x}</p>
+        ${p.eat ? `<p class="near-eat">Famous close by: ${p.eat}.</p>` : ""}
         <p class="near-facts">Allow ${p.d} · ${cost(p.c)}</p>
-        <p class="near-act"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.n + ", Varanasi")}&travelmode=${walk ? "walking" : "driving"}">Directions ↗</a>
-        <button type="button" data-seen="${p.n}">I'm here, what's next?</button></p></li>`;
-    }).join("")}</ol>${again}`;
+        <div class="near-act"><a class="near-go-to" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.n + ", Varanasi")}&travelmode=${walk ? "walking" : "driving"}">Directions<span class="sr"> to ${p.n}</span> ↗</a>
+        <button type="button" data-next="${p.n}" aria-label="I've reached ${p.n}. Show what's next">I've reached</button>
+        <button type="button" data-skip="${p.n}" aria-label="Already seen ${p.n}. Suggest another">Already seen</button></div></li>`;
+    }).join("")}</ol>${sorted.length > next.length ? `<button type="button" class="near-more">Show more places</button>` : ""}${trail}${needs}`;
   }
 
-  pick.insertAdjacentHTML("beforeend", PLACES.map((p) => `<option>${p.n}</option>`).join(""));
+  const GROUPS = [["Ghats", / Ghat$/], ["Temples", /Temple$/], ["Sarnath", /Sarnath/], ["Museums, forts and markets", /./]];
+  const left = new Set(PLACES);
+  pick.insertAdjacentHTML("beforeend", GROUPS.map(([g, re]) => {
+    const mine = [...left].filter((p) => re.test(p.n));
+    mine.forEach((p) => left.delete(p));
+    return `<optgroup label="${g}">${mine.map((p) => `<option>${p.n}</option>`).join("")}</optgroup>`;
+  }).join(""));
   const startAt = (name) => {
     const p = PLACES.find((x) => x.n === name);
     if (!p) return;
-    from = p.at; fromName = p.n; pick.value = p.n; showNear();
+    from = p.at; fromName = p.n; count = 3; pick.value = p.n; showNear();
   };
   pick.addEventListener("change", () => startAt(pick.value));
+  showStart();
 
   go.addEventListener("click", () => {
     if (!navigator.geolocation) { msg.textContent = "This browser can't share a location. Choose where you are from the list."; return; }
@@ -213,20 +252,35 @@
       go.disabled = false;
       const here = [pos.coords.latitude, pos.coords.longitude];
       if (km(here, [25.3109, 83.0107]) > 25) {
-        from = null; out.innerHTML = "";
-        msg.textContent = "You're not in Banaras yet. Choose a place from the list to see what's around it.";
+        from = null; fromName = ""; pick.value = ""; showStart();
+        msg.textContent = "You're not in Banaras yet. Pick a starting point to see what's around it.";
         return;
       }
-      from = here; fromName = ""; pick.value = ""; showNear();
+      from = here; fromName = ""; count = 3; pick.value = ""; showNear();
     }, () => {
       go.disabled = false;
-      msg.textContent = "We couldn't get your location. Choose where you are from the list instead.";
+      msg.textContent = "We couldn't get your location. Pick a starting point instead.";
+      if (!from) showStart();
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   });
 
   out.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-seen]");
-    if (b) { if (fromName) seen.add(fromName); seen.add(b.dataset.seen); save(); startAt(b.dataset.seen); msg.focus(); return; }
-    if (e.target.closest(".near-reset")) { seen.clear(); save(); showNear(); msg.focus(); }
+    const b = e.target.closest("button");
+    if (!b) return;
+    const { next, skip, from: start } = b.dataset;
+    if (start) startAt(start);
+    else if (next) { if (fromName) seen.add(fromName); seen.add(next); save(); startAt(next); }
+    else if (skip) { seen.add(skip); save(); showNear(); }
+    else if ("undo" in b.dataset) { seen.delete([...seen].pop()); save(); showNear(); }
+    else if (b.matches(".near-reset")) { seen.clear(); save(); showNear(); }
+    else if (b.matches(".near-more")) {
+      const had = count; count += 3; showNear();
+      out.querySelectorAll(".near-go-to")[had]?.focus({ preventScroll: true });
+      return;
+    }
+    msg.focus({ preventScroll: true });
+    // Bring the new list into view only if it isn't already
+    const top = msg.getBoundingClientRect().top;
+    if (top < 90 || top > innerHeight * 0.6) window.scrollBy({ top: top - 110, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 })();

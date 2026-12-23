@@ -74,6 +74,8 @@
   let ring;
   if (fancy) {
     document.documentElement.classList.add("has-cursor");
+    // Scrolling moves the page under a still mouse, so drop the old label.
+    addEventListener("scroll", () => ring?.classList.remove("is-label"), { passive: true });
     const dot = document.createElement("div"); dot.className = "cursor-dot";
     ring = document.createElement("div"); ring.className = "cursor-ring"; ring.innerHTML = "<span></span>";
     document.body.append(dot, ring);
@@ -268,7 +270,6 @@
   $$(".exp").forEach((c) => {
     const link = c.querySelector(".exp-book");
     if (!link) return;
-    c.dataset.cursor = "Request";
     c.addEventListener("click", (e) => { if (!e.target.closest("a")) link.click(); });
   });
 

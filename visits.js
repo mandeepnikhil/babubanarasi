@@ -88,6 +88,7 @@
     const t = e.target;
     if (t.closest?.('a[href^="https://wa.me/"]')) send("whatsapp");
     if (t.closest?.("#near-go")) once("near", "My location");
+    if (t.closest?.(".near-start button, [data-from]")) once("near", "Chose a place");
     else if (t.closest?.("#plan button")) once("plan");
   }, true);
   document.querySelector("#near-pick")?.addEventListener("change", (e) => { if (e.target.value) once("near", "Chose a place"); });
