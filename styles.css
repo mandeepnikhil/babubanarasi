@@ -1275,3 +1275,23 @@ a.now-label:hover { color: #fff; }
 .hero-content { text-shadow: 0 1px 14px rgba(20,4,8,.75); }
 .hero-content .btn-gold { text-shadow: none; }
 .g-fig img[src*="warp-street"] { object-position: center top; }
+/* Guides: quick answers and tables */
+.g-short { margin: 26px 0 10px; padding: 22px 26px; background: var(--ivory-deep, #efe9dc); }
+.g-short h2 { font-size: 1.35rem; margin-bottom: 10px; }
+.g-short ul { padding-left: 18px; display: grid; gap: 7px; }
+.g-short strong { font-weight: 500; color: var(--burgundy); }
+.g-short a { color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; }
+.g-table { overflow-x: auto; margin: 16px 0; }
+.g-table table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+.g-table caption { text-align: left; color: var(--muted); padding-bottom: 10px; }
+.g-table th, .g-table td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--hair); }
+.g-table thead th { font-weight: 500; color: var(--burgundy); }
+.g-table tbody th { font-weight: 500; }
+.faq-sec .g-faq { max-width: 860px; }
+.g-table td { padding-right: 10px; }
+@media (max-width: 480px) { .g-table table { font-size: .88rem; } .g-table th, .g-table td { padding-right: 6px; } }
+.faq-sec { padding-top: 70px; padding-bottom: 70px; }
+/* The guide's side button was dark grey on gold and hard to read */
+.g-toc a.btn { background: var(--burgundy); border: 1px solid var(--burgundy); color: var(--ivory); text-align: center; }
+.g-toc a.btn:hover { background: transparent; color: var(--burgundy); }
+@media (max-width: 860px) { .g-toc > .kicker { display: none; } }

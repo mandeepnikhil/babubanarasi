@@ -27,6 +27,8 @@
     { v: "Sarees", t: "Weddings & gifting", d: "Bridal, family and gift orders", k: "wedding bride bridal gift gifting corporate diwali shaadi trousseau bulk", u: "/weddings-gifting" },
     { v: "Sarees", t: "Book a video viewing", d: "See the real saree on a call", k: "video call live viewing appointment", u: "/shop#video-call" },
     { v: "Experiences", t: "Things to do in Varanasi", d: "Guide", k: "things to do itinerary sightseeing ghats temples", u: "/things-to-do-in-varanasi" },
+    { v: "Experiences", t: "Ganga aarti timings by month", d: "When it starts and where to sit", k: "ganga aarti time timing evening dashashwamedh sunset boat seat morning assi", u: "/ganga-aarti-varanasi" },
+    { v: "Sarees", t: "Banarasi saree weaves, and how to buy", d: "Katan, Organza, Georgette, Tussar, Tanchoi", k: "banarasi silk saree katan organza kora georgette tussar tanchoi kadwa price buy video", u: "/banarasi-sarees" },
     { v: "Experiences", t: "Famous places to eat in Banaras", d: "Ram Bhandar, Kashi Chat Bhandar, Blue Lassi and more", k: "ram bhandar shree ram kashi chat bhandar deena chaat blue lassi pahalwan chachi kachori badal baba thandai shreeji markandey malaiyo keshav tambul paan pappu chai rajbandhu baati chokha restaurant shop famous", u: "/varanasi-food-guide" },
     { v: "Experiences", t: "Where to shop in Varanasi", d: "Brass, wooden toys, books and silk", k: "shopping market bazaar thatheri vishwanath gali khojwa wooden toys harmony book shop souvenir", u: "/things-to-do-in-varanasi#where-to-shop" },
     { v: "Stays", t: "Other stays Banaras is known for", d: "Heritage hotels and palaces", k: "brijrama palace taj nadesar suryauday haveli ganges view hotel heritage", u: "/stays#landmark-stays" },

@@ -1,109 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- SHOP: add /shop and product pages here once real products replace the samples (and remove noindex from those pages) -->
   <url>
     <loc>https://babubanarasi.com/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://babubanarasi.com/images/hero-ghats.jpg</image:loc></image:image>
-    <image:image><image:loc>https://babubanarasi.com/images/saree-red.jpg</image:loc></image:image>
     <image:image><image:loc>https://babubanarasi.com/images/weaver-banarasi.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://babubanarasi.com/banarasi-sarees</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/brocade-pallu.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://babubanarasi.com/stays</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://babubanarasi.com/images/kedar-ghat.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/brijrama.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://babubanarasi.com/experiences</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image><image:loc>https://babubanarasi.com/images/boat-dawn.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/pantry</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://babubanarasi.com/images/green-peas.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/about</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://babubanarasi.com/images/founder-mandeep.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/guides</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/banarasi-saree-guide</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image><image:loc>https://babubanarasi.com/images/saree-red.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/things-to-do-in-varanasi</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image><image:loc>https://babubanarasi.com/images/boat-dawn.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/varanasi-food-guide</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://babubanarasi.com/images/jalebi-shop.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/varanasi-festivals</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://babubanarasi.com/images/dev-deepawali-lamps.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/policies</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <!-- SHOP: add shop.html and product pages here once real products replace the samples (and remove noindex from those pages) -->
-  <url>
-    <loc>https://babubanarasi.com/today</loc>
     <lastmod>2026-12-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
     <image:image><image:loc>https://babubanarasi.com/images/boat-dawn.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://babubanarasi.com/events</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <image:image><image:loc>https://babubanarasi.com/images/assi-morning-aarti.jpg</image:loc></image:image>
     <image:image><image:loc>https://babubanarasi.com/images/sitar-maker.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://babubanarasi.com/weddings-gifting</loc>
     <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://babubanarasi.com/images/saree-red.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/brocade-pallu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/events</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/sitar-maker.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/today</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/boat-dawn.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/ganga-aarti-varanasi</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/aarti-dashashwamedh.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/things-to-do-in-varanasi</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/boat-dawn.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/gali.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/vishwanath-gali.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/warp-street.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://babubanarasi.com/varanasi-itinerary</loc>
     <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <image:image><image:loc>https://babubanarasi.com/images/rana-mahal-ghat.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/varanasi-food-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/jalebi-shop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/malaiyo-kulhad.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/blue-lassi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/paan-making.jpg</image:loc></image:image>
+    <image:image><image:loc>https://babubanarasi.com/images/chai-kettle.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/varanasi-festivals</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/dev-deepawali-lamps.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/banarasi-saree-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/brocade-konia.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/guides</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/pantry</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/green-peas.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/about</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://babubanarasi.com/images/founder-portrait.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/policies</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

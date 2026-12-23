@@ -167,7 +167,22 @@
     counts = Object.fromEntries(rows.map((r) => [r.event_id, Number(r.going)]));
   };
   const paint = () => { list.innerHTML = events.map((e) => card(e, counts[e.id] || 0)).join(""); $("#events-empty").hidden = events.length > 0; };
-  load().then(paint).catch(() => { events = []; paint(); }).finally(() => { $("#events-loading").hidden = true; });
+  // Tell search engines about real, upcoming events
+  const describe = () => {
+    if (!events.length) return;
+    const tag = document.createElement("script");
+    tag.type = "application/ld+json";
+    tag.textContent = JSON.stringify(events.map((e) => ({
+      "@context": "https://schema.org", "@type": "Event", name: e.title, startDate: e.starts_at, ...(e.ends_at && { endDate: e.ends_at }), ...(e.summary && { description: e.summary }),
+      eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: { "@type": "Place", name: e.place, address: { "@type": "PostalAddress", addressLocality: "Varanasi", addressRegion: "Uttar Pradesh", addressCountry: "IN" } },
+      ...(picture(e.image) && { image: new URL(e.image, location.origin + "/").href }),
+      ...(Number.isFinite(e.price) && { offers: { "@type": "Offer", price: e.price, priceCurrency: "INR", url: "https://babubanarasi.com/events" } }),
+      organizer: { "@id": "https://babubanarasi.com/#business", "@type": "Organization", name: "Babu Banarasi", url: "https://babubanarasi.com/" },
+    })));
+    document.head.append(tag);
+  };
+  load().then(() => { paint(); describe(); }).catch(() => { events = []; paint(); }).finally(() => { $("#events-loading").hidden = true; });
 
   const SAY = {
     full: "Sorry, there aren't enough seats left for that many.",
