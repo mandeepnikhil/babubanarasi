@@ -1358,3 +1358,19 @@ img[src*="mithai-silver"] { object-position: center 60%; }
   .voices { padding: 64px 0; }
   .voices-grid { grid-template-columns: 1fr; gap: 34px; }
 }
+
+/* History: portraits of the people */
+.g-body .h-faces { list-style: none; padding: 0; margin: 20px 0 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 22px; }
+.h-faces img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #e9e0cf; margin-bottom: 12px; }
+.h-faces strong { display: block; font-family: var(--serif); font-size: 1.32rem; line-height: 1.2; font-weight: 500; color: var(--burgundy); }
+.h-faces div > span { display: block; font-size: .92rem; color: var(--muted); margin: 2px 0 6px; }
+.h-faces p { margin: 0; line-height: 1.55; }
+.h-faces small { display: block; margin-top: 8px; font-size: .86rem; line-height: 1.4; color: var(--muted); }
+.h-nofaces { margin: 26px 0 0; color: var(--muted); }
+@media (max-width: 760px) {
+  .g-body .h-faces { grid-template-columns: 1fr; gap: 26px; }
+  .h-faces .hp { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: start; }
+  .h-faces img { margin: 0; }
+}
+/* A section we jumped to takes focus quietly */
+main [tabindex="-1"]:focus, footer[tabindex="-1"]:focus, footer [tabindex="-1"]:focus { outline: none; }

@@ -44,6 +44,39 @@
   }, { passive: true });
   onScroll();
 
+  /* ---------- 1b. Jump links: move to the section, keep "#..." out of the address ---------- */
+  // Sign-in pages are left alone: there the part after # carries the sign-in itself.
+  if (!["login", "account"].includes(document.body.dataset.page) && !/^\/(login|account)/.test(location.pathname)) {
+    const bare = () => history.replaceState(history.state, "", location.pathname + location.search);
+    document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || a.target === "_blank") return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || u.pathname !== location.pathname) return;
+      e.preventDefault();
+      const id = decodeURIComponent(u.hash.slice(1));
+      const to = id && document.getElementById(id);
+      if (!to) { if (!id && a.getAttribute("href") === "#top") scrollTo({ top: 0 }); return; }
+      to.scrollIntoView({ block: "start" });
+      // Keyboard and screen-reader users continue from the section too
+      if (!to.matches("a, button, input, select, textarea, [tabindex]")) to.setAttribute("tabindex", "-1");
+      to.focus({ preventScroll: true });
+    });
+    // Arriving from another page with a #section: the browser jumps there, then the address is tidied
+    // (and, if the page grew while loading, is walked to the right place first)
+    let moved = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => { moved = true; }, { passive: true, once: true }));
+    const tidy = () => setTimeout(() => {
+      if (!location.href.includes("#") || location.hash.includes("=")) return;
+      const to = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (to && !moved && Math.abs(to.getBoundingClientRect().top - 90) > 120) to.scrollIntoView({ block: "start" });
+      bare();
+    }, 1200);
+    if (document.readyState === "complete") tidy(); else addEventListener("load", tidy);
+    addEventListener("hashchange", tidy);
+  }
+
   /* ---------- 2. Menu links light up for the section you're in ---------- */
   const navLinks = $$('.nav a[href^="#"]');
   if ("IntersectionObserver" in window) {
