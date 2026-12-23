@@ -1307,3 +1307,54 @@ img[src*="mithai-silver"] { object-position: center 60%; }
 .letter-img img[src*="river-from-above"] { object-position: center 78%; }
 .tech-img figcaption { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-top: 14px; }
 .hero-img { object-position: center 88%; }
+
+/* ---------- History of Varanasi: quotations, manuscripts, people, dates ---------- */
+.h-hero img { object-position: center 42%; }
+.hq { margin: 30px 0; padding: 0 0 26px; border-bottom: 1px solid var(--hair); }
+.hq figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 12px; }
+.hq figcaption strong { font-weight: 500; color: var(--burgundy); }
+.hq figcaption span { font-size: .94rem; color: var(--muted); }
+.hq blockquote { margin: 0; padding: 0; border: 0; }
+.hq .hq-o { font-family: var(--serif); font-size: clamp(1.45rem, 2.5vw, 1.95rem); line-height: 1.38; color: var(--burgundy); margin: 0; text-wrap: pretty; }
+.hq .hq-o[lang="sa"], .hq .hq-o[lang="hi"], .hq .hq-o[lang="awa"] { font-family: "Tiro Devanagari Hindi", var(--serif); font-size: clamp(1.25rem, 2.1vw, 1.6rem); line-height: 1.65; }
+.hq .hq-e { font-family: var(--serif); font-style: italic; font-size: 1.28rem; line-height: 1.45; margin: 10px 0 0; }
+.hq .hq-n { margin: 12px 0 0; }
+.hq-s, .hq .hq-s { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
+.hq-s a, .h-ms a, .h-src a { color: var(--burgundy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.g-body .h-ms, .g-body .h-people, .g-body .h-time { list-style: none; padding: 0; margin: 18px 0 0; }
+.h-names { margin: 20px 0 0; }
+.h-names > div, .h-people li, .h-time li { display: grid; grid-template-columns: 210px 1fr; gap: 2px 26px; padding: 14px 0; border-top: 1px solid var(--hair); }
+.h-names dt, .h-people strong, .h-time strong { font-family: var(--serif); font-size: 1.24rem; line-height: 1.25; font-weight: 500; color: var(--burgundy); }
+.h-names dt span { font-size: 1.02rem; color: var(--gold-deep, #8a6a2f); margin-left: 4px; }
+.h-names dd { margin: 0; }
+.h-people span:not([lang]) { grid-row: 2; font-size: .92rem; color: var(--muted); }
+.h-people p { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.h-time p { margin: 0; }
+.h-ms li { padding: 18px 0; border-top: 1px solid var(--hair); }
+.g-body .h-ms h3 { margin: 0 0 6px; }
+.h-ms p { margin: 0; }
+.h-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 20px; align-items: start; margin-top: 20px; }
+.h-photos figure { margin: 0; }
+.h-photos img { width: 100%; height: auto; aspect-ratio: 13 / 10; object-fit: cover; }
+.h-photos figcaption { margin-top: 8px; font-size: .92rem; color: var(--muted); }
+.h-bud { display: grid; grid-template-columns: 5fr 6fr; gap: 34px; align-items: end; margin: 46px 0; }
+.h-bud img { width: 100%; height: auto; }
+.h-bud figcaption strong { display: block; font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; font-weight: 500; color: var(--burgundy); margin-bottom: 8px; }
+/* Home: three voices */
+.voices { padding: 90px 0; background: #2a0d14; color: var(--ivory); }
+.voices h2 { color: var(--ivory); max-width: 18ch; }
+.voices .kicker { color: var(--gold-light); }
+.voices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin: 44px 0 34px; }
+.voices-grid figure { margin: 0; border-top: 1px solid rgba(217,190,130,.45); padding-top: 22px; }
+.voices-grid blockquote { margin: 0; font-family: var(--serif); font-size: 1.5rem; line-height: 1.38; text-wrap: pretty; }
+.voices-grid blockquote [lang] { display: block; font-family: "Tiro Devanagari Hindi", var(--serif); font-size: 1.12rem; line-height: 1.6; color: var(--gold-light); margin-bottom: 10px; }
+.voices-grid figcaption { margin-top: 16px; font-size: .96rem; color: rgba(251,246,236,.8); }
+.voices .guide-link { color: var(--gold-light); }
+@media (max-width: 760px) {
+  .h-names > div, .h-people li, .h-time li { grid-template-columns: 1fr; }
+  .h-people span:not([lang]), .h-people p { grid-column: 1; grid-row: auto; }
+  .h-people p { margin-top: 4px; }
+  .h-photos, .h-bud { grid-template-columns: 1fr; gap: 20px; }
+  .voices { padding: 64px 0; }
+  .voices-grid { grid-template-columns: 1fr; gap: 34px; }
+}

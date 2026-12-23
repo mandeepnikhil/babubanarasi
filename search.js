@@ -26,6 +26,7 @@
     { v: "Experiences", t: "Varanasi itinerary: 1, 2 or 4 days", d: "Guide", k: "itinerary days plan schedule hour", u: "/varanasi-itinerary" },
     { v: "Sarees", t: "Weddings & gifting", d: "Bridal, family and gift orders", k: "wedding bride bridal gift gifting corporate diwali shaadi trousseau bulk", u: "/weddings-gifting" },
     { v: "Sarees", t: "Book a video viewing", d: "See the real saree on a call", k: "video call live viewing appointment", u: "/shop#video-call" },
+    { v: "Experiences", t: "The history of Varanasi", d: "Guide", k: "history kashi banaras benares old ancient manuscript kabir ravidas tulsidas ghalib twain buddha sarnath premchand bismillah khan ravi shankar people poets saints library upanishad prinsep", u: "/history-of-varanasi" },
     { v: "Experiences", t: "Things to do in Varanasi", d: "Guide", k: "things to do itinerary sightseeing ghats temples", u: "/things-to-do-in-varanasi" },
     { v: "Experiences", t: "Ganga aarti timings by month", d: "When it starts and where to sit", k: "ganga aarti time timing evening dashashwamedh sunset boat seat morning assi", u: "/ganga-aarti-varanasi" },
     { v: "Sarees", t: "Banarasi saree weaves, and how to buy", d: "Katan, Organza, Georgette, Tussar, Tanchoi", k: "banarasi silk saree katan organza kora georgette tussar tanchoi kadwa price buy video", u: "/banarasi-sarees" },
