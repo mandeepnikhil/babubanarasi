@@ -12,9 +12,12 @@
 
   // Only ever send people back to a page on this site
   const safeNext = () => {
-    const n = new URLSearchParams(location.search).get("next") || "account.html";
-    return /^[a-z0-9\-]+\.html(\?[^#]*)?$/i.test(n) ? n : "account.html";
+    const m = /^\/?([a-z0-9-]+?)(?:\.html)?(\?[^#]*)?$/i.exec(new URLSearchParams(location.search).get("next") || "");
+    return m ? `/${m[1]}${m[2] || ""}` : "/account";
   };
+  // Supabase only returns people to addresses on its allow list, which holds the .html form;
+  // the page then shortens its own address.
+  const returnUrl = (path) => location.origin + path.replace(/^(\/[a-z0-9-]+)/i, "$1.html");
 
   const friendly = (err) => {
     const m = (err && (err.message || err.error_description || err)) + "";
@@ -40,7 +43,7 @@
         <p class="kicker">Accounts</p>
         <h1>Customer accounts<br/><em>are coming soon.</em></h1>
         <p>You'll soon be able to save your address and see your orders here. For now, everything works through WhatsApp: choose your saree and check out, and we'll take it from there.</p>
-        <div class="auth-soon-ctas"><a class="btn btn-maroon" href="shop.html">Browse the sarees</a><a class="btn btn-line" data-wa="Namaste Babu Banarasi! I have a question about an order." href="#">Ask on WhatsApp</a></div>
+        <div class="auth-soon-ctas"><a class="btn btn-maroon" href="/shop">Browse the sarees</a><a class="btn btn-line" data-wa="Namaste Babu Banarasi! I have a question about an order." href="#">Ask on WhatsApp</a></div>
       </div>`;
     $$("[data-wa]", root).forEach((a) => { a.href = `https://wa.me/918826281878?text=${encodeURIComponent(a.dataset.wa)}`; a.target = "_blank"; a.rel = "noopener"; });
   };
@@ -53,7 +56,7 @@
     if (st.user) { location.replace(safeNext()); return; }
     const sb = st.client;
     const next = safeNext();
-    const redirectTo = `${location.origin}/${next}`;
+    const redirectTo = returnUrl(next);
     const startMode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin";
 
     const tabs = [
@@ -111,7 +114,7 @@
           <p class="auth-msg" role="status"></p>
         </form>
 
-        <p class="auth-fine">By continuing you agree to our <a href="policies.html#terms">terms</a> and <a href="policies.html#privacy">privacy policy</a>. Guests can always check out without an account.</p>
+        <p class="auth-fine">By continuing you agree to our <a href="/policies#terms">terms</a> and <a href="/policies#privacy">privacy policy</a>. Guests can always check out without an account.</p>
       </div>`;
 
     let mode = startMode;
@@ -144,7 +147,7 @@
       const err = q.get("err") || q.get("error_description") || q.get("error");
       if (err) {
         say($('.auth-form:not([hidden]) .auth-msg') || $(".auth-msg"), friendly(err));
-        history.replaceState(null, "", "login.html" + (next !== "account.html" ? "?next=" + encodeURIComponent(next) : ""));
+        history.replaceState(null, "", "/login" + (next !== "/account" ? "?next=" + encodeURIComponent(next) : ""));
       }
     }
 
@@ -242,7 +245,7 @@
     $(".forgot", pf).addEventListener("click", async () => {
       const email = pf.elements.email.value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { pf.elements.email.focus(); return say(pmsg, "Enter your email above, then tap 'Forgot password?' again."); }
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/account.html#reset` });
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: returnUrl("/account") + "#reset" });
       if (error) return say(pmsg, friendly(error));
       say(pmsg, `If an account exists for ${email}, we've sent a link to reset the password.`, true);
     });
@@ -261,7 +264,7 @@
     if (!st.user) {
       const q = new URLSearchParams(location.search + "&" + location.hash.slice(1));
       const err = q.get("error_description") || q.get("error");
-      location.replace("login.html?next=account.html" + (err ? "&err=" + encodeURIComponent(err.slice(0, 200)) : ""));
+      location.replace("/login?next=account" + (err ? "&err=" + encodeURIComponent(err.slice(0, 200)) : ""));
       return;
     }
 
@@ -309,7 +312,7 @@
           </section>
           <section class="acct-card acct-actions">
             ${isEmailUser && !recovering ? `<button type="button" class="auth-link" id="change-pw">Change password</button>` : ""}
-            <a class="auth-link" href="shop.html">Continue shopping</a>
+            <a class="auth-link" href="/shop">Continue shopping</a>
             <button type="button" class="btn btn-line btn-full" id="sign-out">Sign out</button>
           </section>
         </aside>
@@ -319,7 +322,7 @@
     const { data: orders, error } = await sb.from("orders").select("*").order("created_at", { ascending: false }).limit(50);
     const box = $("#orders");
     if (error) box.innerHTML = `<p class="acct-empty">We couldn't load your orders just now. Please refresh.</p>`;
-    else if (!orders.length) box.innerHTML = `<div class="acct-empty"><p>No orders yet.</p><a class="btn btn-maroon" href="shop.html">Browse the sarees</a></div>`;
+    else if (!orders.length) box.innerHTML = `<div class="acct-empty"><p>No orders yet.</p><a class="btn btn-maroon" href="/shop">Browse the sarees</a></div>`;
     else box.innerHTML = `<ul class="orders">${orders.map((o) => {
       const [label, cls] = STATUS[o.status] || [o.status, "wait"];
       const items = (o.items || []).map((i) => `${esc(i.name)} × ${esc(i.qty)}`).join(", ");
@@ -356,7 +359,7 @@
       if (pw.elements.pw.value !== pw.elements.pw2.value) return say(pwmsg, "The two passwords don't match.");
       const { error } = await sb.auth.updateUser({ password: pw.elements.pw.value });
       say(pwmsg, error ? friendly(error) : "Your new password is saved.", !error);
-      if (!error) history.replaceState(null, "", "account.html");
+      if (!error) history.replaceState(null, "", "/account");
     });
 
     $("#sign-out").addEventListener("click", async () => { await window.BB_AUTH.signOut(); location.replace("/"); });

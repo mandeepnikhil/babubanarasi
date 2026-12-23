@@ -10,97 +10,97 @@
     <image:image><image:loc>https://babubanarasi.com/images/loom-weaver.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/stays.html</loc>
+    <loc>https://babubanarasi.com/stays</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://babubanarasi.com/images/room-1.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/experiences.html</loc>
+    <loc>https://babubanarasi.com/experiences</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://babubanarasi.com/images/boat-sunrise.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/pantry.html</loc>
+    <loc>https://babubanarasi.com/pantry</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://babubanarasi.com/images/spices.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/about.html</loc>
+    <loc>https://babubanarasi.com/about</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://babubanarasi.com/images/founder-mandeep.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/guides.html</loc>
+    <loc>https://babubanarasi.com/guides</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://babubanarasi.com/banarasi-saree-guide.html</loc>
+    <loc>https://babubanarasi.com/banarasi-saree-guide</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://babubanarasi.com/images/saree-red.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/things-to-do-in-varanasi.html</loc>
+    <loc>https://babubanarasi.com/things-to-do-in-varanasi</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://babubanarasi.com/images/boat-sunrise.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/varanasi-food-guide.html</loc>
+    <loc>https://babubanarasi.com/varanasi-food-guide</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://babubanarasi.com/images/food-jalebi.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/varanasi-festivals.html</loc>
+    <loc>https://babubanarasi.com/varanasi-festivals</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://babubanarasi.com/images/fest-diyas.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/policies.html</loc>
+    <loc>https://babubanarasi.com/policies</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <!-- SHOP: add shop.html and product pages here once real products replace the samples (and remove noindex from those pages) -->
   <url>
-    <loc>https://babubanarasi.com/today.html</loc>
+    <loc>https://babubanarasi.com/today</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://babubanarasi.com/images/boat-sunrise.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/events.html</loc>
+    <loc>https://babubanarasi.com/events</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://babubanarasi.com/images/sitar.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/weddings-gifting.html</loc>
+    <loc>https://babubanarasi.com/weddings-gifting</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://babubanarasi.com/images/saree-red.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://babubanarasi.com/varanasi-itinerary.html</loc>
+    <loc>https://babubanarasi.com/varanasi-itinerary</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

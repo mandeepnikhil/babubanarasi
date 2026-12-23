@@ -35,7 +35,7 @@
   if (festBox) {
     festBox.innerHTML = [...FESTIVALS].sort((a, b) => soonest(a) - soonest(b)).slice(0, 3).map((f) => {
       const n = soonest(f), when = n === 0 ? "This month" : `Usually ${f[1].map((m) => MONTHS[m - 1]).join(" or ")}`;
-      return `<li><p>${when}</p><h3><a href="experiences.html#${f[3]}">${esc(f[0])}</a></h3><p>${esc(f[2])}</p></li>`;
+      return `<li><p>${when}</p><h3><a href="/experiences#${f[3]}">${esc(f[0])}</a></h3><p>${esc(f[2])}</p></li>`;
     }).join("");
   }
 

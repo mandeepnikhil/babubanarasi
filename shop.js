@@ -119,15 +119,15 @@ const SHOP = {
     $("#bag-title").textContent = `Your bag${items.length ? ` (${count()})` : ""}`;
     const body = $(".bag-body", bag), foot = $(".bag-foot", bag);
     if (!items.length) {
-      body.innerHTML = `<div class="bag-empty"><p class="be-hi" lang="hi">थैला ख़ाली है</p><p>Your bag is empty.</p><a class="btn btn-maroon" href="shop.html">Browse the sarees</a></div>`;
+      body.innerHTML = `<div class="bag-empty"><p class="be-hi" lang="hi">थैला ख़ाली है</p><p>Your bag is empty.</p><a class="btn btn-maroon" href="/shop">Browse the sarees</a></div>`;
       foot.innerHTML = "";
       return;
     }
     body.innerHTML = items.map(({ p, qty }) => `
       <div class="line" data-line="${p.id}">
-        <a href="product.html?id=${p.id}" class="line-img"><img src="${p.images[0]}" alt="" /></a>
+        <a href="/product?id=${p.id}" class="line-img"><img src="${p.images[0]}" alt="" /></a>
         <div class="line-info">
-          <a href="product.html?id=${p.id}" class="line-name">${esc(p.name)}</a>
+          <a href="/product?id=${p.id}" class="line-name">${esc(p.name)}</a>
           <p class="line-meta">${esc(p.fabric)} · ${esc(p.technique)}${p.stock === 0 && p.madeToOrder ? " · made to order" : ""}</p>
           <div class="line-row">
             <div class="qty" aria-label="Quantity">
@@ -143,7 +143,7 @@ const SHOP = {
     foot.innerHTML = `
       <div class="bag-sub"><span>Subtotal</span><strong>${inr(subtotal())}</strong></div>
       <p class="bag-note">${SHOP.SHIPPING_INDIA === 0 ? "Free shipping within India." : `Shipping within India: ${inr(SHOP.SHIPPING_INDIA)}.`} International shipping quoted on WhatsApp.</p>
-      <a class="btn btn-maroon btn-full" href="checkout.html">Checkout</a>
+      <a class="btn btn-maroon btn-full" href="/checkout">Checkout</a>
       <button type="button" class="bag-continue">Continue shopping</button>`;
   }
 
@@ -177,7 +177,7 @@ const SHOP = {
       : p.compareAt ? `<span class="pc-badge">Special price</span>` : "";
     return `
       <article class="pc ${a.cls === "out" ? "is-out" : ""}">
-        <a class="pc-media" href="product.html?id=${p.id}" aria-label="${esc(p.name)}">
+        <a class="pc-media" href="/product?id=${p.id}" aria-label="${esc(p.name)}">
           <img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy" />
           ${p.images[1] ? `<img class="pc-alt" src="${p.images[1]}" alt="" loading="lazy" />` : ""}
           ${badge}
@@ -185,7 +185,7 @@ const SHOP = {
         </a>
         <div class="pc-body">
           <p class="pc-kicker">${esc(p.fabric)} · ${esc(p.technique)}</p>
-          <h3 class="pc-name"><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3>
+          <h3 class="pc-name"><a href="/product?id=${p.id}">${esc(p.name)}</a></h3>
           <p class="pc-price">${inr(p.price)}${p.compareAt ? ` <s>${inr(p.compareAt)}</s>` : ""}</p>
           ${canBuy(p)
             ? `<button type="button" class="pc-add" data-add="${p.id}">${p.stock === 0 ? "Order to make" : "Add to bag"}</button>`
@@ -291,7 +291,7 @@ const SHOP = {
     const p = byId(id);
     const root = $("#product");
     if (!p) {
-      root.innerHTML = `<div class="no-results"><p>We couldn't find that saree. It may have found a home already.</p><a class="btn btn-maroon" href="shop.html">See all sarees</a></div>`;
+      root.innerHTML = `<div class="no-results"><p>We couldn't find that saree. It may have found a home already.</p><a class="btn btn-maroon" href="/shop">See all sarees</a></div>`;
       $("#crumb-name").textContent = "Not found";
       const picks = PRODUCTS.filter(canBuy).slice(0, 4);
       $(".related h2").textContent = "Pieces available now";
@@ -314,7 +314,7 @@ const SHOP = {
       image: p.images.map((i) => `https://babubanarasi.com/${i}`),
       sku: p.id, brand: { "@type": "Brand", name: "Babu Banarasi" }, material: p.fabric, color: p.colour,
       offers: {
-        "@type": "Offer", url: `https://babubanarasi.com/product.html?id=${p.id}`, priceCurrency: "INR", price: p.price,
+        "@type": "Offer", url: `https://babubanarasi.com/product?id=${p.id}`, priceCurrency: "INR", price: p.price,
         availability: p.stock > 0 ? "https://schema.org/InStock" : p.madeToOrder ? "https://schema.org/PreOrder" : "https://schema.org/SoldOut",
         itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Babu Banarasi" },
       },
@@ -365,7 +365,7 @@ const SHOP = {
           <details open><summary>The story</summary><p>${esc(p.description)}</p></details>
           <details><summary>Details</summary><dl class="pd-dl">${p.details.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></details>
           <details><summary>Care</summary><p>Dry-clean only. Wrap it in soft muslin, never plastic, and refold it along new lines every few months so the zari doesn't crack. Keep it away from perfume and direct sun.</p></details>
-          <details><summary>Shipping &amp; returns</summary><p>${esc(SHOP.POLICY.shipping)}</p><p>${esc(SHOP.POLICY.returns)}</p><p><a class="pd-policy" href="policies.html#shipping">Read our full shipping, returns and payment policies →</a></p></details>
+          <details><summary>Shipping &amp; returns</summary><p>${esc(SHOP.POLICY.shipping)}</p><p>${esc(SHOP.POLICY.returns)}</p><p><a class="pd-policy" href="/policies#shipping">Read our full shipping, returns and payment policies →</a></p></details>
         </div>
       </div>`;
     wireWa(root);
@@ -392,7 +392,7 @@ const SHOP = {
     $(".pd-qty .q-minus")?.addEventListener("click", () => { q = Math.max(1, q - 1); qEl.textContent = q; });
     $(".pd-qty .q-plus")?.addEventListener("click", () => { q = Math.min(maxQty(p), q + 1); qEl.textContent = q; });
     $("#pd-add")?.addEventListener("click", () => addToCart(p.id, q));
-    $("#pd-now")?.addEventListener("click", () => { addToCart(p.id, q, false); location.href = "checkout.html"; });
+    $("#pd-now")?.addEventListener("click", () => { addToCart(p.id, q, false); location.href = "/checkout"; });
 
     // Phone: keep the price and the main action in reach whenever the buttons are off-screen
     const buy = $(".pd-buy");
@@ -443,7 +443,7 @@ const SHOP = {
         bar.innerHTML = `<span>Signed in as <strong>${esc(AUTH.firstName() || user.email || user.phone || "you")}</strong></span>
           <label class="co-check"><input type="checkbox" name="saveaddr" checked /> <span>Save these details to my account</span></label>`;
       } else {
-        bar.innerHTML = `<span>Have an account? <a href="login.html?next=checkout.html">Sign in</a> for saved details and order tracking, or carry on as a guest.</span>`;
+        bar.innerHTML = `<span>Have an account? <a href="/login?next=checkout">Sign in</a> for saved details and order tracking, or carry on as a guest.</span>`;
       }
       form.prepend(bar);
     }
@@ -491,7 +491,7 @@ const SHOP = {
     const renderSummary = () => {
       const items = cartItems();
       if (!items.length) {
-        $(".co-grid").innerHTML = `<div class="no-results"><p>Your bag is empty.</p><a class="btn btn-maroon" href="shop.html">Browse the sarees</a></div>`;
+        $(".co-grid").innerHTML = `<div class="no-results"><p>Your bag is empty.</p><a class="btn btn-maroon" href="/shop">Browse the sarees</a></div>`;
         return false;
       }
       const t = totals();
@@ -609,7 +609,7 @@ const SHOP = {
           <p class="co-id">Order <strong>${esc(id)}</strong></p>
           <p>${copy[2]}</p>
           <a class="btn btn-maroon" href="${link}" target="_blank" rel="noopener">${copy[3]}</a>
-          ${user ? `<a class="co-back" href="account.html">See your orders</a>` : ""}
+          ${user ? `<a class="co-back" href="/account">See your orders</a>` : ""}
           <a class="co-back" href="/">Back to Babu Banarasi</a>
         </div>`;
       scrollTo({ top: 0, behavior: "smooth" });

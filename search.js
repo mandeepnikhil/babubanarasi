@@ -14,24 +14,24 @@
   const ORDER = ["Sarees", "Stays", "Experiences", "Pantry"];
   // Always-there entries: each vertical's own page, and the long guides
   const BASE = [
-    { v: "Sarees", t: "All handloom sarees", d: "Katan, Kadwa, Organza, Tanchoi, Tussar, Georgette", k: "saree sari silk banarasi handloom shop buy katan kadwa kadhua organza tanchoi tussar georgette bridal wedding festive gift", u: "shop.html", base: true },
-    { v: "Sarees", t: "How to identify a pure Banarasi silk saree", d: "Guide", k: "real fake pure silk mark test zari handloom powerloom", u: "banarasi-saree-guide.html" },
-    { v: "Sarees", t: "The weaves of Banaras", d: "Fabrics, motifs and techniques", k: "weave weaving motif technique loom weaver craft", u: "shop.html#weaves" },
-    { v: "Stays", t: "All stays", d: "By the ghats in Varanasi, and in Sarnath", k: "stay hotel room homestay guest house accommodation book booking ghat sarnath night", u: "stays.html", base: true },
-    { v: "Experiences", t: "All experiences", d: "Boats, aarti, food, music, festivals, Sarnath", k: "experience tour things to do activity trip plan itinerary guide", u: "experiences.html", base: true },
-    { v: "Experiences", t: "Plan your days", d: "One, two or four days, with times and costs", k: "itinerary plan trip one day two days slow travel cost budget schedule", u: "experiences.html#plan" },
-    { v: "Experiences", t: "Where to next?", d: "Places close to you that are usually open now", k: "near me nearby location map next place", u: "experiences.html#near-me" },
-    { v: "Experiences", t: "Today in Banaras", d: "Sunrise, aarti time, weather and air quality", k: "today now weather sunrise sunset aarti time timing temperature air quality aqi", u: "today.html" },
-    { v: "Experiences", t: "Events", d: "Music evenings, walks and workshops", k: "event events baithak concert workshop walk rsvp gathering", u: "events.html" },
-    { v: "Experiences", t: "Varanasi itinerary: 1, 2 or 4 days", d: "Guide", k: "itinerary days plan schedule hour", u: "varanasi-itinerary.html" },
-    { v: "Sarees", t: "Weddings & gifting", d: "Bridal, family and gift orders", k: "wedding bride bridal gift gifting corporate diwali shaadi trousseau bulk", u: "weddings-gifting.html" },
-    { v: "Sarees", t: "Book a video viewing", d: "See the real saree on a call", k: "video call live viewing appointment", u: "shop.html#video-call" },
-    { v: "Experiences", t: "Things to do in Varanasi", d: "Guide", k: "things to do itinerary sightseeing ghats temples", u: "things-to-do-in-varanasi.html" },
-    { v: "Experiences", t: "What to eat in Varanasi, and when", d: "Guide", k: "food eat street food kachori chaat lassi paan malaiyo", u: "varanasi-food-guide.html" },
-    { v: "Experiences", t: "Festivals of Varanasi, month by month", d: "Guide", k: "festival calendar dev deepawali diwali holi mahashivratri chhath", u: "varanasi-festivals.html" },
-    { v: "Pantry", t: "The Pantry", d: "Staples from our own fields", k: "pantry food farm organic grocery mango achaar pickle atta flour thandai masala spices", u: "pantry.html", base: true },
+    { v: "Sarees", t: "All handloom sarees", d: "Katan, Kadwa, Organza, Tanchoi, Tussar, Georgette", k: "saree sari silk banarasi handloom shop buy katan kadwa kadhua organza tanchoi tussar georgette bridal wedding festive gift", u: "/shop", base: true },
+    { v: "Sarees", t: "How to identify a pure Banarasi silk saree", d: "Guide", k: "real fake pure silk mark test zari handloom powerloom", u: "/banarasi-saree-guide" },
+    { v: "Sarees", t: "The weaves of Banaras", d: "Fabrics, motifs and techniques", k: "weave weaving motif technique loom weaver craft", u: "/shop#weaves" },
+    { v: "Stays", t: "All stays", d: "By the ghats in Varanasi, and in Sarnath", k: "stay hotel room homestay guest house accommodation book booking ghat sarnath night", u: "/stays", base: true },
+    { v: "Experiences", t: "All experiences", d: "Boats, aarti, food, music, festivals, Sarnath", k: "experience tour things to do activity trip plan itinerary guide", u: "/experiences", base: true },
+    { v: "Experiences", t: "Plan your days", d: "One, two or four days, with times and costs", k: "itinerary plan trip one day two days slow travel cost budget schedule", u: "/experiences#plan" },
+    { v: "Experiences", t: "Where to next?", d: "Places close to you that are usually open now", k: "near me nearby location map next place", u: "/experiences#near-me" },
+    { v: "Experiences", t: "Today in Banaras", d: "Sunrise, aarti time, weather and air quality", k: "today now weather sunrise sunset aarti time timing temperature air quality aqi", u: "/today" },
+    { v: "Experiences", t: "Events", d: "Music evenings, walks and workshops", k: "event events baithak concert workshop walk rsvp gathering", u: "/events" },
+    { v: "Experiences", t: "Varanasi itinerary: 1, 2 or 4 days", d: "Guide", k: "itinerary days plan schedule hour", u: "/varanasi-itinerary" },
+    { v: "Sarees", t: "Weddings & gifting", d: "Bridal, family and gift orders", k: "wedding bride bridal gift gifting corporate diwali shaadi trousseau bulk", u: "/weddings-gifting" },
+    { v: "Sarees", t: "Book a video viewing", d: "See the real saree on a call", k: "video call live viewing appointment", u: "/shop#video-call" },
+    { v: "Experiences", t: "Things to do in Varanasi", d: "Guide", k: "things to do itinerary sightseeing ghats temples", u: "/things-to-do-in-varanasi" },
+    { v: "Experiences", t: "What to eat in Varanasi, and when", d: "Guide", k: "food eat street food kachori chaat lassi paan malaiyo", u: "/varanasi-food-guide" },
+    { v: "Experiences", t: "Festivals of Varanasi, month by month", d: "Guide", k: "festival calendar dev deepawali diwali holi mahashivratri chhath", u: "/varanasi-festivals" },
+    { v: "Pantry", t: "The Pantry", d: "Staples from our own fields", k: "pantry food farm organic grocery mango achaar pickle atta flour thandai masala spices", u: "/pantry", base: true },
   ];
-  const PAGES = [["stays.html", "Stays"], ["experiences.html", "Experiences"], ["pantry.html", "Pantry"]];
+  const PAGES = [["/stays", "Stays"], ["/experiences", "Experiences"], ["/pantry", "Pantry"]];
 
   const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ");
   const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -47,7 +47,7 @@
     const products = fetch("products.json").then((r) => r.json()).then((data) => {
       (Array.isArray(data) ? data : data.products || []).forEach((p) => items.push({
         v: "Sarees", t: p.name, d: [p.fabric, p.technique, p.price ? inr(p.price) : ""].filter(Boolean).join(" · "),
-        k: [p.colour, (p.occasions || []).join(" "), "saree"].join(" "), u: `product.html?id=${encodeURIComponent(p.id)}`,
+        k: [p.colour, (p.occasions || []).join(" "), "saree"].join(" "), u: `/product?id=${encodeURIComponent(p.id)}`,
       }));
     }).catch(() => {});
     const pages = PAGES.map(([url, v]) => fetch(url).then((r) => r.text()).then((txt) => {

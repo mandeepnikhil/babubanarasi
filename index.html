@@ -55,7 +55,7 @@
         "sameAs": ["https://www.instagram.com/babubanarasi_official/"],
         "address": { "@type": "PostalAddress", "addressLocality": "Varanasi", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" },
         "areaServed": ["IN", "Worldwide"],
-        "founder": { "@type": "Person", "@id": "https://babubanarasi.com/about.html#founder", "name": "Mandeep Nikhil", "sameAs": ["https://www.linkedin.com/in/mandeepnikhil"] },
+        "founder": { "@type": "Person", "@id": "https://babubanarasi.com/about#founder", "name": "Mandeep Nikhil", "sameAs": ["https://www.linkedin.com/in/mandeepnikhil"] },
         "knowsAbout": ["Banarasi saree", "Handloom silk", "Kadwa weaving", "Varanasi travel", "Sarnath pilgrimage"],
         "contactPoint": { "@type": "ContactPoint", "telephone": "+91-8826281878", "contactType": "customer service", "availableLanguage": ["English", "Hindi"] }
       }
@@ -65,10 +65,10 @@
   <script>
     // Old links to homepage sections (babubanarasi.com/#stays …) now live on their own pages
     (function () {
-      var m = { stays: "stays.html", experiences: "experiences.html", day: "experiences.html#day", khana: "experiences.html#khana",
-        festivals: "experiences.html#festivals", ghats: "experiences.html#ghats", sarnath: "experiences.html#sarnath",
-        voices: "experiences.html#voices", journal: "experiences.html#journal", pantry: "pantry.html",
-        weaves: "shop.html#weaves", finder: "shop.html#finder", "from-the-loom": "shop.html", contact: "#footer-contact" };
+      var m = { stays: "/stays", experiences: "/experiences", day: "/experiences#day", khana: "/experiences#khana",
+        festivals: "/experiences#festivals", ghats: "/experiences#ghats", sarnath: "/experiences#sarnath",
+        voices: "/experiences#voices", journal: "/experiences#journal", pantry: "/pantry",
+        weaves: "/shop#weaves", finder: "/shop#finder", "from-the-loom": "/shop", contact: "#footer-contact" };
       var h = location.hash.slice(1);
       if (m[h]) location.replace(m[h]);
     })();
@@ -87,12 +87,12 @@
     <div class="topbar-inner">
       <p class="now" title="Live from Varanasi">
         <span class="now-dot" aria-hidden="true"></span>
-        <a class="now-label" href="today.html" data-hi="बनारस अभी">Banaras now</a>
+        <a class="now-label" href="/today" data-hi="बनारस अभी">Banaras now</a>
         <span id="now-time">&nbsp;</span><span id="now-weather"></span><span class="now-sun" id="now-sun"></span>
       </p>
       <p class="topbar-mid"><span class="topbar-lead" data-hi="हर साड़ी की लाइव वीडियो झलक · ">Live video viewing of every saree · </span><a data-wa="Namaste! I'd like a live video viewing of your sarees." href="#">WhatsApp <span class="js-phone">+91 88262 81878</span></a></p>
       <div class="topbar-tools">
-        <a href="login.html" class="account-link topbar-account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="account-label">Account</span></a>
+        <a href="/login" class="account-link topbar-account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="account-label">Account</span></a>
         <button class="lang-toggle" type="button" aria-label="Switch language between English and Hindi"><span data-l="en">EN</span><i>/</i><span data-l="hi" lang="hi">हिं</span></button>
         <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Play temple bells" title="Temple bells (sound)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.3 0-5.5 2.6-5.5 6v4.2L4.8 16h14.4l-1.7-2.8V9c0-3.4-2.2-6-5.5-6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.4"/><path class="sound-waves" d="M20.5 7.5c.8 1 1.2 2.2 1.2 3.5M3.5 7.5c-.8 1-1.2 2.2-1.2 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -106,17 +106,17 @@
     <div class="wrap header-inner">
       <nav class="nav nav-left" aria-label="Primary">
         <a href="/" data-hi="होम" aria-current="page">Home</a>
-        <a href="shop.html" data-hi="साड़ियाँ">Sarees</a>
-        <a href="stays.html" data-hi="ठहराव">Stays</a>
+        <a href="/shop" data-hi="साड़ियाँ">Sarees</a>
+        <a href="/stays" data-hi="ठहराव">Stays</a>
       </nav>
       <a href="/" class="brand" aria-label="Babu Banarasi home">
         <img class="brand-mark" src="brand/logo-mark.svg" alt="" width="40" height="64" />
         <span class="brand-text"><span class="brand-en">Babu Banarasi</span><span class="brand-hi" lang="hi">बाबू बनारसी</span></span>
       </a>
       <nav class="nav nav-right" aria-label="More">
-        <a href="experiences.html" data-hi="अनुभव">Experiences</a>
-        <a href="pantry.html" data-hi="रसोई भंडार">Pantry</a>
-        <a href="about.html" data-hi="हमारे बारे में">About</a>
+        <a href="/experiences" data-hi="अनुभव">Experiences</a>
+        <a href="/pantry" data-hi="रसोई भंडार">Pantry</a>
+        <a href="/about" data-hi="हमारे बारे में">About</a>
         <a href="#" class="bag-btn nav-bag" aria-label="Open your bag">Bag <span class="bag-count" hidden>0</span></a>
       </nav>
       <a href="#" class="bag-btn bag-mobile" aria-label="Open your bag">
@@ -127,14 +127,14 @@
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
       <a href="/" class="mn-main" data-hi="होम" aria-current="page">Home</a>
-      <a href="shop.html" class="mn-main" data-hi="साड़ियाँ">Sarees</a>
-      <a href="stays.html" class="mn-main" data-hi="ठहराव">Stays</a>
-      <a href="experiences.html" class="mn-main" data-hi="अनुभव">Experiences</a>
-      <a href="pantry.html" class="mn-main" data-hi="रसोई भंडार">Pantry</a>
-      <a href="about.html" class="mn-main" data-hi="हमारे बारे में">About us</a>
+      <a href="/shop" class="mn-main" data-hi="साड़ियाँ">Sarees</a>
+      <a href="/stays" class="mn-main" data-hi="ठहराव">Stays</a>
+      <a href="/experiences" class="mn-main" data-hi="अनुभव">Experiences</a>
+      <a href="/pantry" class="mn-main" data-hi="रसोई भंडार">Pantry</a>
+      <a href="/about" class="mn-main" data-hi="हमारे बारे में">About us</a>
       <div class="mn-foot">
         <a data-wa="Namaste Babu Banarasi!" href="#footer-contact">WhatsApp us</a>
-        <a href="login.html" class="account-link"><span class="account-label">Account</span></a>
+        <a href="/login" class="account-link"><span class="account-label">Account</span></a>
         <button type="button" class="mn-bells" aria-pressed="false">Temple bells: <span>off</span></button>
       </div>
     </nav>
@@ -152,8 +152,8 @@
         <span class="rule" aria-hidden="true"></span>
         <p class="hero-sub" data-hi="हथकरघा बनारसी साड़ियाँ · ठहराव · अनुभव · रसोई भंडार">Handloom Banarasi sarees · Stays · Experiences · The Pantry</p>
         <div class="hero-ctas">
-          <a href="shop.html" class="btn btn-gold" data-hi="साड़ियाँ देखें">Shop the sarees</a>
-          <a href="experiences.html" class="hero-link" data-hi="अपना बनारस प्लान करें">Plan your Banaras</a>
+          <a href="/shop" class="btn btn-gold" data-hi="साड़ियाँ देखें">Shop the sarees</a>
+          <a href="/experiences" class="hero-link" data-hi="अपना बनारस प्लान करें">Plan your Banaras</a>
         </div>
       </div>
       <a href="#explore" class="scroll-cue" aria-label="Scroll down"><span></span></a>
@@ -185,28 +185,28 @@
           <h2 id="explore-title" data-hi="बनारस तक<br/><em>चार रास्ते।</em>">Four ways<br/><em>into Banaras.</em></h2>
         </header>
         <div class="pillar-grid pillar-grid-4">
-          <a class="pillar" href="shop.html">
+          <a class="pillar" href="/shop">
             <span class="pillar-img"><img src="images/saree-blue.jpg" alt="" loading="lazy" width="1400" height="930" /></span>
             <span class="pillar-num">I</span>
             <h3 data-hi="साड़ियाँ">Sarees</h3>
             <p>Pure handloom silk, straight from the weavers' homes.</p>
             <span class="pillar-cta" data-hi="साड़ियाँ देखें →">Shop the sarees →</span>
           </a>
-          <a class="pillar" href="stays.html">
+          <a class="pillar" href="/stays">
             <span class="pillar-img"><img src="images/room-1.jpg" alt="" loading="lazy" width="1400" height="930" /></span>
             <span class="pillar-num">II</span>
             <h3 data-hi="ठहराव">Stays</h3>
             <p>Small, characterful stays by the ghats and in Sarnath, looked after like our own home.</p>
             <span class="pillar-cta" data-hi="ठहराव देखें →">See the stays →</span>
           </a>
-          <a class="pillar" href="experiences.html">
+          <a class="pillar" href="/experiences">
             <span class="pillar-img"><img src="images/boat-sunrise.jpg" alt="" loading="lazy" width="1400" height="930" /></span>
             <span class="pillar-num">III</span>
             <h3 data-hi="अनुभव">Experiences</h3>
             <p>Ghats, ragas, stupas and lanes, the way locals know them.</p>
             <span class="pillar-cta" data-hi="अनुभव देखें →">Explore experiences →</span>
           </a>
-          <a class="pillar" href="pantry.html">
+          <a class="pillar" href="/pantry">
             <span class="pillar-img"><img src="images/spices.jpg" alt="" loading="lazy" width="1400" height="930" /><span class="badge">Coming soon</span></span>
             <span class="pillar-num">IV</span>
             <h3 data-hi="रसोई भंडार">The Pantry</h3>
@@ -230,7 +230,7 @@
           <p>We started Babu Banarasi to share that unhurried city with the world: the silk our weavers make by hand, the ghats we grew up walking, the food from our own fields. Everything here comes straight from the people who make it, and we vouch for every piece and every experience as we would for family.</p>
           <p>So, <em class="banarasi" title="Banarasi for “How's it going, friend?”">ka ho, Guru?</em> Tell us what brings you to Kashi, and we'll take it from there.</p>
           <p class="signoff"><span lang="hi">आइए, बनारस आपका इंतज़ार कर रहा है।</span><br/><span class="signoff-en">Come, Banaras is waiting for you.</span></p>
-          <p><a href="about.html" class="guide-link">Read our story →</a></p>
+          <p><a href="/about" class="guide-link">Read our story →</a></p>
         </div>
       </div>
     </section>
@@ -242,11 +242,11 @@
       <div class="footer-cols">
         <nav class="footer-col" aria-label="Quick links">
           <p class="footer-h">Explore</p>
-          <a href="/">Home</a><a href="shop.html">Sarees</a><a href="stays.html">Stays</a><a href="experiences.html">Experiences</a><a href="events.html">Events</a><a href="weddings-gifting.html">Weddings &amp; gifting</a><a href="pantry.html">The Pantry</a><a href="about.html">About us</a>
+          <a href="/">Home</a><a href="/shop">Sarees</a><a href="/stays">Stays</a><a href="/experiences">Experiences</a><a href="/events">Events</a><a href="/weddings-gifting">Weddings &amp; gifting</a><a href="/pantry">The Pantry</a><a href="/about">About us</a>
         </nav>
         <nav class="footer-col" aria-label="Help">
           <p class="footer-h">Help</p>
-          <a href="today.html">Today in Banaras</a><a href="guides.html">Guides</a><a href="policies.html">Shipping, returns &amp; privacy</a><a href="login.html" class="account-link"><span class="account-label">Account</span></a>
+          <a href="/today">Today in Banaras</a><a href="/guides">Guides</a><a href="/policies">Shipping, returns &amp; privacy</a><a href="/login" class="account-link"><span class="account-label">Account</span></a>
         </nav>
         <div class="footer-col" id="footer-contact">
           <p class="footer-h">Contact</p>
@@ -269,11 +269,11 @@
   </a>
 
   <script src="config.js?v=10"></script>
-  <script src="ads.js?v=2"></script>
-  <script src="auth.js?v=4"></script>
-  <script src="shop.js?v=12"></script>
+  <script src="ads.js?v=3"></script>
+  <script src="auth.js?v=5"></script>
+  <script src="shop.js?v=13"></script>
   <script src="script.js?v=13"></script>
-  <script src="search.js?v=3"></script>
-  <script src="interactions.js?v=5"></script>
+  <script src="search.js?v=4"></script>
+  <script src="interactions.js?v=6"></script>
 </body>
 </html>

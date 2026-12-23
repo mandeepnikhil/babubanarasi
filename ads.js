@@ -95,7 +95,7 @@
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Cookie choice");
     box.innerHTML = `
-      <p>We'd like to use Meta and Google cookies to see which of our ads bring you here. Nothing loads unless you allow it. <a href="policies.html#privacy">Privacy</a></p>
+      <p>We'd like to use Meta and Google cookies to see which of our ads bring you here. Nothing loads unless you allow it. <a href="/policies#privacy">Privacy</a></p>
       <div class="consent-btns">
         <button type="button" class="btn btn-line" data-c="no">Only essential</button>
         <button type="button" class="btn btn-maroon" data-c="yes">Allow</button>

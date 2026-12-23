@@ -379,7 +379,7 @@
     const cart = JSON.parse(localStorage.getItem("bb-cart") || "[]");
     const n = cart.reduce((sum, c) => sum + (c.qty || 0), 0);
     if (n > 0 && !$(".bag-btn")) {
-      const make = (cls) => { const a = document.createElement("a"); a.href = "checkout.html"; a.className = cls; a.textContent = `Bag (${n})`; return a; };
+      const make = (cls) => { const a = document.createElement("a"); a.href = "/checkout"; a.className = cls; a.textContent = `Bag (${n})`; return a; };
       $(".nav-right")?.insertBefore(make("nav-bag-link"), $(".nav-right .nav-cta"));
       $(".mobile-nav")?.prepend(make("nav-bag-link"));
     }

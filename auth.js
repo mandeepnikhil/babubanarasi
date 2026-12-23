@@ -69,9 +69,9 @@
     const here = encodeURIComponent(location.pathname.split("/").pop() + location.search);
     document.querySelectorAll(".account-link").forEach((a) => {
       const label = a.querySelector(".account-label") || a;
-      if (!state.configured) { a.href = "login.html"; label.textContent = "Account"; return; }
-      if (state.user) { a.href = "account.html"; label.textContent = firstName() || "Account"; a.setAttribute("aria-label", "Your account"); }
-      else { a.href = `login.html?next=${here}`; label.textContent = "Sign in"; a.setAttribute("aria-label", "Sign in or create an account"); }
+      if (!state.configured) { a.href = "/login"; label.textContent = "Account"; return; }
+      if (state.user) { a.href = "/account"; label.textContent = firstName() || "Account"; a.setAttribute("aria-label", "Your account"); }
+      else { a.href = `/login?next=${here}`; label.textContent = "Sign in"; a.setAttribute("aria-label", "Sign in or create an account"); }
     });
   }
 
