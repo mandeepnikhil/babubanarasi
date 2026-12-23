@@ -271,7 +271,7 @@ const SHOP = {
       const q = new URLSearchParams();
       occ.forEach((v) => q.append("occasion", v)); fab.forEach((v) => q.append("fabric", v)); col.forEach((v) => q.append("colour", v));
       if (sort !== "featured") q.set("sort", sort);
-      history.replaceState(null, "", q.toString() ? `?${q}` : location.pathname);
+      history.replaceState(null, "", (q.toString() ? `?${q}` : location.pathname) + location.hash);
     };
     form.addEventListener("change", apply);
     $("#sort").addEventListener("change", apply);

@@ -64,14 +64,26 @@
       to.focus({ preventScroll: true });
     });
     // Arriving from another page with a #section: the browser jumps there, then the address is tidied
-    // (and, if the page grew while loading, is walked to the right place first)
+    // If the page is still growing (sarees load late), stay with the section until the visitor moves
     let moved = false;
     ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => { moved = true; }, { passive: true, once: true }));
+    const follow = (to) => {
+      const place = () => Math.round(to.getBoundingClientRect().top + scrollY);
+      let last = null, n = 0;
+      const step = () => {
+        if (moved) return;
+        const now = place();
+        if (last === null ? Math.abs(now - scrollY - 90) > 120 : Math.abs(now - last) > 40) to.scrollIntoView({ block: "start", behavior: "instant" });
+        last = now;
+        if (++n < 25) setTimeout(step, 300);
+      };
+      step();
+    };
     const tidy = () => setTimeout(() => {
       if (!location.href.includes("#") || location.hash.includes("=")) return;
       const to = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (to && !moved && Math.abs(to.getBoundingClientRect().top - 90) > 120) to.scrollIntoView({ block: "start" });
       bare();
+      if (to) follow(to);
     }, 1200);
     if (document.readyState === "complete") tidy(); else addEventListener("load", tidy);
     addEventListener("hashchange", tidy);
