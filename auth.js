@@ -46,11 +46,12 @@
       const { data } = await state.client.auth.getSession();
       state.user = data.session?.user || null;
       await loadProfile();
-      state.client.auth.onAuthStateChange(async (event, session) => {
+      // Supabase holds its sign-in lock while this runs, so asking it for anything here (even the
+      // profile) would wait forever. It fires each time someone returns to the tab. Finish first, then load.
+      state.client.auth.onAuthStateChange((event, session) => {
         state.user = session?.user || null;
         state.lastEvent = event;
-        await loadProfile();
-        emit();
+        setTimeout(async () => { try { await loadProfile(); } catch (e) {} emit(); }, 0);
       });
     } catch (e) {
       console.warn("Accounts unavailable:", e);
