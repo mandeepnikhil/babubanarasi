@@ -1204,3 +1204,5 @@ a.now-label:hover { color: #fff; }
   .td-notes > p { grid-template-columns: 1fr; gap: 2px; }
   .ev-body { padding: 26px 22px; }
 }
+
+.link-btn { padding: 0; border: 0; background: none; font: inherit; color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
