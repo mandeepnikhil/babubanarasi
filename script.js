@@ -113,14 +113,17 @@ const SITE = {
   if (sunEl) sunEl.textContent = nowMs < sun.rise.getTime() ? `Sunrise ${fmtTime(sun.rise)}` : nowMs < sun.set.getTime() ? `Sunset ${fmtTime(sun.set)}` : `Sunrise ${fmtTime(sunTimes(new Date(nowMs + 864e5)).rise)}`;
   document.querySelectorAll(".js-sunset").forEach((el) => (el.textContent = fmtTime(sun.set)));
 
-  const WEATHER = (c) => c === 0 ? "clear skies" : c <= 2 ? "a few clouds" : c === 3 ? "overcast" : c <= 48 ? "misty" : c <= 57 ? "drizzle" : c <= 67 ? "rain" : c <= 77 ? "cold" : c <= 82 ? "showers" : "thunderstorms";
+  const sky = (c) => c === 0 ? "clear skies" : c <= 2 ? "a few clouds" : c === 3 ? "overcast" : c <= 48 ? "misty" : c <= 57 ? "drizzle" : c <= 67 ? "rain" : c <= 77 ? "cold" : c <= 82 ? "showers" : "thunderstorms";
   fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&timezone=Asia%2FKolkata`)
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((d) => {
       const el = document.getElementById("now-weather");
-      if (el && d.current) el.textContent = `${Math.round(d.current.temperature_2m)}°C, ${WEATHER(d.current.weather_code)}`;
+      if (el && d.current) el.textContent = `${Math.round(d.current.temperature_2m)}°C, ${sky(d.current.weather_code)}`;
     })
     .catch(() => {});
+
+  // Shared with extras.js (Today and Events pages)
+  window.BB_NOW = { sunTimes, fmtTime, sky, month: istMonth, MONTHS };
 
   /* ---------- Hindi / English switch ---------- */
   const hiEls = document.querySelectorAll("[data-hi]");

@@ -264,20 +264,12 @@
     });
   }
 
-  /* ---------- 10. Experience cards open a WhatsApp enquiry ---------- */
+  /* ---------- 10. Experience cards lead to the request form ---------- */
   $$(".exp").forEach((c) => {
-    const title = c.querySelector("h3").textContent;
-    const go = () => window.open(wa(`Namaste Babu Banarasi! I'd like to know more about: ${title}`), "_blank", "noopener");
-    c.dataset.cursor = "Enquire";
-    c.tabIndex = 0;
-    c.setAttribute("role", "link");
-    c.setAttribute("aria-label", `${title}: enquire on WhatsApp`);
-    c.addEventListener("click", go);
-    c.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
-    const more = document.createElement("span");
-    more.className = "exp-more";
-    more.textContent = "Enquire on WhatsApp →";
-    c.querySelector(".exp-body").appendChild(more);
+    const link = c.querySelector(".exp-book");
+    if (!link) return;
+    c.dataset.cursor = "Request";
+    c.addEventListener("click", (e) => { if (!e.target.closest("a")) link.click(); });
   });
 
   /* ---------- 11. Festival and ghat strips: drag with the mouse ---------- */

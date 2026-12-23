@@ -75,6 +75,16 @@
     },
   ];
 
+  // Who's travelling: practical tips and what to pack
+  const WHO = [
+    { n: "Parents and elders", tips: ["Stay near a ghat you can reach by road, like Assi. The old lanes are too narrow for cars.", "Ghat steps are steep and can be wet. Watch the aarti from a boat or a chair instead of the steps.", "Take temples early, and one big outing a day."], carry: ["Daily medicines and a prescription copy", "A walking stick or grippy sandals", "A light folding stool"] },
+    { n: "With children", tips: ["A sunrise boat works better than a late aarti: it's shorter, and there's more to see.", "Hold hands in the galis. Scooters and bulls share them.", "Sarnath's lawns are the easiest place to let them run."], carry: ["Snacks they know", "Wet wipes and hand sanitiser", "A card with your phone number in their pocket"] },
+    { n: "Women on their own", tips: ["Choose a stay on a lit road, and ask them to arrange your late return.", "The main ghats are lively until after the aarti. Keep to them after dark rather than the empty stretches.", "Agree fares first, and share your live location with someone. Helpline: 112, or 1090 for women in Uttar Pradesh."], carry: ["Power bank", "A scarf for temples", "Your stay's address, written in Hindi"] },
+    { n: "Couples", tips: ["Take a private boat at first light, before the big boats start.", "Leave one afternoon with nothing in it.", "Public affection is best kept low-key near temples and ghats."], carry: ["A shawl for the river at dawn", "Something good to wear for a baithak"] },
+    { n: "Photographers", tips: ["The ghats face east, so the first hour after sunrise is the one to plan around.", "Ask before you photograph anyone, sadhus included.", "Never at Manikarnika or Harishchandra, the cremation ghats."], carry: ["A fast lens for the lanes", "A dust and damp cover", "Spare batteries and cards"] },
+    { n: "Pilgrims", tips: ["Kashi Vishwanath is quietest on ordinary weekdays. Mondays and Shravan draw the longest queues.", "Many visit Kal Bhairav as well, the guardian of the city.", "Leave phones, bags and leather at your stay so you can skip the locker queue."], carry: ["Government ID", "Simple traditional clothes", "A small bottle for Ganga jal"] },
+  ];
+
   // Straight-line positions, good enough for "what's close". Directions open in Google Maps by name.
   const PLACES = [
     { n: "Assi Ghat", at: [25.28904, 83.00697], h: [[4.5, 21]], best: [4.5, 7], d: "45 min", c: [0, 0], x: "Subah-e-Banaras at dawn, chai and conversation by evening." },
@@ -130,6 +140,19 @@
     tabs.innerHTML = STYLES.map((s) => `<button type="button" data-id="${s.id}" aria-pressed="false"><strong>${s.name}</strong><span>${s.days}</span></button>`).join("");
     tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showStyle(b.dataset.id); });
     showStyle(STYLES[0].id);
+  }
+
+  /* ---------- Who's travelling ---------- */
+  const whoTabs = $("#who-tabs"), whoOut = $("#who-out");
+  if (whoTabs && whoOut) {
+    const li = (a) => a.map((x) => `<li>${x}</li>`).join("");
+    const showWho = (i) => {
+      whoTabs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      whoOut.innerHTML = `<div class="who-cols"><div><h4>Good to know</h4><ul>${li(WHO[i].tips)}</ul></div><div><h4>Also carry</h4><ul>${li(WHO[i].carry)}</ul></div></div>`;
+    };
+    whoTabs.innerHTML = WHO.map((w) => `<button type="button" aria-pressed="false">${w.n}</button>`).join("");
+    whoTabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showWho([...whoTabs.children].indexOf(b)); });
+    showWho(0);
   }
 
   /* ---------- What's near me ---------- */

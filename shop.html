@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
   <link rel="stylesheet" href="shop.css?v=10" />
 </head>
 <body data-page="shop">
@@ -26,7 +26,7 @@
     <div class="topbar-inner">
       <p class="now" title="Live from Varanasi">
         <span class="now-dot" aria-hidden="true"></span>
-        <span class="now-label" data-hi="बनारस अभी">Banaras now</span>
+        <a class="now-label" href="today.html" data-hi="बनारस अभी">Banaras now</a>
         <span id="now-time">&nbsp;</span><span id="now-weather"></span><span class="now-sun" id="now-sun"></span>
       </p>
       <p class="topbar-mid"><span class="topbar-lead" data-hi="हर साड़ी की लाइव वीडियो झलक · ">Live video viewing of every saree · </span><a data-wa="Namaste! I'd like a live video viewing of your sarees." href="#">WhatsApp <span class="js-phone">+91 92609 84531</span></a></p>
@@ -118,6 +118,42 @@
         </ul>
       </div>
     </section>
+    <!-- ============ VIDEO VIEWING (extras.js) ============ -->
+    <section class="section contact" id="video-call">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker">See it live</p>
+          <h2>Meet your saree<br/><em>before you buy it.</em></h2>
+          <p class="contact-lead">Pick a day and a time that suits you. We'll call on WhatsApp, open the sarees in daylight, and show you the reverse, the zari and the pallu up close. No obligation to buy.</p>
+        </div>
+
+        <form class="enquiry request" id="video-form" data-intro="I'd like a video call to see sarees." novalidate>
+          <p class="form-title">Book a video viewing</p>
+          <label>Preferred date
+            <input type="date" name="date" data-label="Preferred date" required />
+          </label>
+          <label>Time in India
+            <select name="time" data-label="Time in India"><option>Morning, 10 to 12</option><option>Afternoon, 12 to 4</option><option>Evening, 4 to 8</option><option>Any time</option></select>
+          </label>
+          <label>What would you like to see
+            <select name="what" data-label="Looking for"><option>Not sure yet, show me a few</option><option>Katan silk</option><option>Kadwa</option><option>Organza</option><option>Tanchoi</option><option>Tussar</option><option>Georgette</option><option>A bridal saree</option></select>
+          </label>
+          <label>Language
+            <select name="lang" data-label="Language"><option>English</option><option>Hindi</option></select>
+          </label>
+          <label>Your name
+            <input type="text" name="name" data-label="Name" required autocomplete="name" />
+          </label>
+          <label>Anything else <span class="opt">(optional)</span>
+            <textarea name="note" data-label="Details" rows="3" placeholder="e.g. red or maroon, for a December wedding"></textarea>
+          </label>
+          <button type="submit" class="btn btn-maroon btn-full">Request on WhatsApp</button>
+          <p class="form-note">Opens WhatsApp with your request ready to send. Nothing is booked or charged until we confirm with you.</p>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- ============ WEAVES ============ -->
     <section class="section section-ivory-deep" id="weaves">
       <div class="wrap">
@@ -408,11 +444,11 @@
       <div class="footer-cols">
         <nav class="footer-col" aria-label="Quick links">
           <p class="footer-h">Explore</p>
-          <a href="/">Home</a><a href="shop.html">Sarees</a><a href="stays.html">Stays</a><a href="experiences.html">Experiences</a><a href="pantry.html">The Pantry</a><a href="about.html">About us</a>
+          <a href="/">Home</a><a href="shop.html">Sarees</a><a href="stays.html">Stays</a><a href="experiences.html">Experiences</a><a href="events.html">Events</a><a href="weddings-gifting.html">Weddings &amp; gifting</a><a href="pantry.html">The Pantry</a><a href="about.html">About us</a>
         </nav>
         <nav class="footer-col" aria-label="Help">
           <p class="footer-h">Help</p>
-          <a href="guides.html">Guides</a><a href="policies.html">Shipping, returns &amp; privacy</a><a href="login.html" class="account-link"><span class="account-label">Account</span></a>
+          <a href="today.html">Today in Banaras</a><a href="guides.html">Guides</a><a href="policies.html">Shipping, returns &amp; privacy</a><a href="login.html" class="account-link"><span class="account-label">Account</span></a>
         </nav>
         <div class="footer-col" id="footer-contact">
           <p class="footer-h">Contact</p>
@@ -436,7 +472,8 @@
   <script src="ads.js?v=2"></script>
   <script src="auth.js?v=4"></script>
   <script src="shop.js?v=12"></script>
-  <script src="script.js?v=12"></script>
-  <script src="interactions.js?v=4"></script>
+  <script src="script.js?v=13"></script>
+  <script src="extras.js?v=1"></script>
+  <script src="interactions.js?v=5"></script>
 </body>
 </html>

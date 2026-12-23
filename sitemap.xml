@@ -78,4 +78,32 @@
     <priority>0.3</priority>
   </url>
   <!-- SHOP: add shop.html and product pages here once real products replace the samples (and remove noindex from those pages) -->
+  <url>
+    <loc>https://babubanarasi.com/today.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://babubanarasi.com/images/boat-sunrise.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/events.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://babubanarasi.com/images/sitar.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/weddings-gifting.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://babubanarasi.com/images/saree-red.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://babubanarasi.com/varanasi-itinerary.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://babubanarasi.com/images/ghats-morning.jpg</image:loc></image:image>
+  </url>
 </urlset>
