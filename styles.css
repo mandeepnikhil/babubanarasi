@@ -1264,3 +1264,14 @@ a.now-label:hover { color: #fff; }
 .lm-list a { display: inline-block; padding: 10px 0; }
 @media (max-width: 860px) { .lm-list { grid-template-columns: 1fr; } }
 .g-sec ul + p { margin-top: 14px; }
+.g-fig { margin: 4px 0 20px; }
+.g-fig img { width: 100%; height: auto; max-height: 460px; object-fit: cover; }
+.g-fig figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.lm-fig { margin-bottom: 34px; }
+.lm-fig img { max-height: 520px; object-position: center 60%; }
+.stay-cap { padding-top: 8px; font-size: .9rem; color: var(--muted); }
+/* The ghats photo is bright and busy: keep hero text readable */
+.hero-veil { background: linear-gradient(180deg, rgba(30,8,14,.62), rgba(30,8,14,.58) 55%, rgba(30,8,14,.78)); }
+.hero-content { text-shadow: 0 1px 14px rgba(20,4,8,.75); }
+.hero-content .btn-gold { text-shadow: none; }
+.g-fig img[src*="warp-street"] { object-position: center top; }
