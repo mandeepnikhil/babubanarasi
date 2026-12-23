@@ -42,7 +42,7 @@
         <p>You'll soon be able to save your address and see your orders here. For now, everything works through WhatsApp: choose your saree and check out, and we'll take it from there.</p>
         <div class="auth-soon-ctas"><a class="btn btn-maroon" href="shop.html">Browse the sarees</a><a class="btn btn-line" data-wa="Namaste Babu Banarasi! I have a question about an order." href="#">Ask on WhatsApp</a></div>
       </div>`;
-    $$("[data-wa]", root).forEach((a) => { a.href = `https://wa.me/919260984531?text=${encodeURIComponent(a.dataset.wa)}`; a.target = "_blank"; a.rel = "noopener"; });
+    $$("[data-wa]", root).forEach((a) => { a.href = `https://wa.me/918826281878?text=${encodeURIComponent(a.dataset.wa)}`; a.target = "_blank"; a.rel = "noopener"; });
   };
 
   /* ================= LOGIN / SIGNUP ================= */
@@ -324,7 +324,7 @@
       const [label, cls] = STATUS[o.status] || [o.status, "wait"];
       const items = (o.items || []).map((i) => `${esc(i.name)} × ${esc(i.qty)}`).join(", ");
       const when = new Date(o.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-      const wa = `https://wa.me/919260984531?text=${encodeURIComponent(`Namaste! I'd like an update on my order ${o.id}.`)}`;
+      const wa = `https://wa.me/918826281878?text=${encodeURIComponent(`Namaste! I'd like an update on my order ${o.id}.`)}`;
       return `<li class="order">
         <div class="order-top"><strong>${esc(o.id)}</strong><span class="order-status ${esc(cls)}">${esc(label)}</span></div>
         <p class="order-items">${items}</p>

@@ -108,7 +108,7 @@
     active = -1;
     list.innerHTML = results.map((it, n) => `<li role="option" id="ss-opt-${n}" aria-selected="false">
         <a href="${esc(it.u)}" tabindex="-1"><span class="ss-tag">${esc(it.v)}</span><span class="ss-title">${esc(it.t)}</span>${it.d ? `<span class="ss-desc">${esc(it.d)}</span>` : ""}</a></li>`).join("");
-    const num = (typeof SITE !== "undefined" && SITE.WHATSAPP_NUMBER) || "919260984531";
+    const num = (typeof SITE !== "undefined" && SITE.WHATSAPP_NUMBER) || "918826281878";
     const ask = `https://wa.me/${num}?text=${encodeURIComponent(`Namaste Babu Banarasi! I was looking for: ${q.trim()}`)}`;
     status.innerHTML = results.length
       ? `${results.length} ${results.length === 1 ? "match" : "matches"}`

@@ -3,8 +3,8 @@
    WHATSAPP_NUMBER: country code + number, digits only.
    =========================================================== */
 const SITE = {
-  WHATSAPP_NUMBER: "919260984531",
-  DISPLAY_PHONE: "+91 92609 84531",
+  WHATSAPP_NUMBER: "918826281878",
+  DISPLAY_PHONE: "+91 88262 81878",
 };
 
 (function () {

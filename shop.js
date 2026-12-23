@@ -3,7 +3,7 @@
    Edit the settings below. Products live in products.json.
    =========================================================== */
 const SHOP = {
-  WHATSAPP_NUMBER: "919260984531",      // orders arrive here
+  WHATSAPP_NUMBER: "918826281878",      // orders arrive here
   // Razorpay and accounts are configured in config.js (public keys) and Supabase (secret key)
   SHIPPING_INDIA: 0,                    // flat shipping within India in ₹ (0 = free)
   GIFT_WRAP: 0,                         // gift wrap price in ₹ (0 = free)
