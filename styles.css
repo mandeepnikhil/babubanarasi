@@ -1053,6 +1053,7 @@ h1.v-title { font-size: clamp(2.2rem, 4.6vw, 3.7rem); color: var(--burgundy); fo
 .shop-topbar:has(.topbar-account) { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 /* Search results land on a card: keep it clear of the sticky header */
 [data-search], #weaves, #finder, #contact, #footer-contact { scroll-margin-top: 110px; }
+#finder { scroll-margin-top: 10px; }
 
 /* About page */
 .founder-role { font-size: .78rem !important; letter-spacing: .2em; text-transform: uppercase; color: var(--gold) !important; margin-top: -14px; }

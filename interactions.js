@@ -58,35 +58,44 @@
       const id = decodeURIComponent(u.hash.slice(1));
       const to = id && document.getElementById(id);
       if (!to) { if (!id && a.getAttribute("href") === "#top") scrollTo({ top: 0 }); return; }
+      const mine = ++turn;
+      const settle = () => { if (turn === mine) follow(to); };
+      if ("onscrollend" in window) addEventListener("scrollend", settle, { once: true }); else setTimeout(settle, 1500);
       to.scrollIntoView({ block: "start" });
       // Keyboard and screen-reader users continue from the section too
       if (!to.matches("a, button, input, select, textarea, [tabindex]")) to.setAttribute("tabindex", "-1");
       to.focus({ preventScroll: true });
     });
     // Arriving from another page with a #section: the browser jumps there, then the address is tidied
-    // If the page is still growing (sarees load late), stay with the section until the visitor moves
-    let moved = false;
-    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => { moved = true; }, { passive: true, once: true }));
+    // While pictures and sarees are still loading, hold the section in place until the visitor moves
+    let turn = 0;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => { turn++; }, { passive: true }));
+    // Resting place in the page, ignoring any fade-in movement
+    const place = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
     const follow = (to) => {
-      const place = () => Math.round(to.getBoundingClientRect().top + scrollY);
-      let last = null, n = 0;
+      const mine = ++turn;
+      const gap = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(to).scrollMarginTop) || 0);
+      const root = document.documentElement;
+      root.style.overflowAnchor = "none"; // the browser's own shifting would look like the visitor scrolling
+      const done = () => { root.style.overflowAnchor = ""; };
+      let was = null, y = 0, n = 0;
       const step = () => {
-        if (moved) return;
-        const now = place();
-        if (last === null ? Math.abs(now - scrollY - 90) > 120 : Math.abs(now - last) > 40) to.scrollIntoView({ block: "start", behavior: "instant" });
-        last = now;
-        if (++n < 25) setTimeout(step, 300);
+        if (turn !== mine) return done();
+        const at = place(to);
+        if (at === was && Math.abs(scrollY - y) > 2) return done(); // the visitor scrolled
+        const goal = Math.max(0, Math.min(at - gap, document.documentElement.scrollHeight - innerHeight));
+        if (Math.abs(scrollY - goal) > 1) scrollTo({ top: goal, behavior: "instant" });
+        was = at; y = scrollY;
+        if (document.readyState !== "complete" || ++n < 40) setTimeout(step, 150); else done();
       };
       step();
     };
-    const tidy = () => setTimeout(() => {
-      if (!location.href.includes("#") || location.hash.includes("=")) return;
-      const to = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      bare();
-      if (to) follow(to);
-    }, 1200);
+    const target = () => !location.hash.includes("=") && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const arrive = () => { const to = target(); if (to) follow(to); };
+    const tidy = () => setTimeout(() => { if (location.href.includes("#") && !location.hash.includes("=")) bare(); }, 1200);
+    arrive();
     if (document.readyState === "complete") tidy(); else addEventListener("load", tidy);
-    addEventListener("hashchange", tidy);
+    addEventListener("hashchange", () => { arrive(); tidy(); });
   }
 
   /* ---------- 2. Menu links light up for the section you're in ---------- */
