@@ -3,16 +3,17 @@
 .db-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; margin-bottom: 26px; }
 .db-top h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); color: var(--burgundy); }
 .db-upd { color: var(--muted); font-size: .92rem; }
-.db-upd button, .db-out { background: none; border: 0; font: inherit; color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 10px 4px; }
+.db-upd button { background: none; border: 0; font: inherit; color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 10px 4px; }
 .db-warn { background: #fff; border-left: 3px solid var(--burgundy); padding: 12px 16px; margin-bottom: 20px; }
 .db-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
 .db-card { background: #fff; border: 1px solid var(--hair); padding: 22px 24px; grid-column: span 6; min-width: 0; }
 .db-wide { grid-column: 1 / -1; }
-.db-now { grid-column: span 4; } .db-today { grid-column: span 8; }
+.db-now { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px 40px; align-items: start; }
+.db-last { margin-top: 18px; }
 .db-card h2 { font-size: 1.5rem; margin-bottom: 4px; }
 .db-sub { color: var(--muted); font-size: .92rem; margin-bottom: 14px; }
 .db-big { font-size: 4.2rem; line-height: 1.05; font-weight: 400; color: var(--ink); }
-.db-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 18px; }
+.db-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px 18px; }
 .db-tiles dt { color: var(--muted); font-size: .92rem; line-height: 1.35; }
 .db-tiles dd { font-size: 2rem; line-height: 1.2; }
 .db-tiles small { display: block; font-size: .85rem; color: var(--muted); line-height: 1.4; }
@@ -44,9 +45,23 @@
 .db-msg { background: #fff; border: 1px solid var(--hair); padding: 40px 30px; max-width: 620px; margin: 40px auto; text-align: center; }
 .db-msg h1 { font-size: 2.2rem; color: var(--burgundy); margin-bottom: 12px; } .db-msg .btn { margin-top: 20px; }
 @media (max-width: 860px) {
-  .db-card, .db-now, .db-today { grid-column: 1 / -1; padding: 20px 18px; }
+  .db-card { grid-column: 1 / -1; padding: 20px 18px; }
+  .db-now { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .db-tiles { grid-template-columns: 1fr 1fr; } .db-bars { gap: 1px; }
   .db-feed li { grid-template-columns: 1fr auto; gap: 0 12px; } .db-feed span { grid-column: 1 / -1; grid-row: 1; }
 }
+/* Date filter */
+.db-filter { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin: 26px 0 14px; }
+.db-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.db-filter button { font: inherit; font-size: .95rem; min-height: 44px; padding: 6px 14px; background: #fff; border: 1px solid var(--hair); color: var(--burgundy); cursor: pointer; }
+.db-filter button:hover { border-color: var(--burgundy); }
+.db-filter button[aria-pressed="true"], .db-filter .db-show { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
+.db-dates { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.db-dates label { font-size: .88rem; color: var(--muted); display: grid; gap: 2px; }
+.db-dates input { font: inherit; font-size: 1rem; min-height: 44px; padding: 6px 10px; border: 1px solid var(--hair); background: #fff; color: var(--ink); min-width: 0; width: 100%; }
+.db-err { flex-basis: 100%; color: #9b1c1c; }
+#db-period { transition: opacity .2s; } #db-period[aria-busy="true"] { opacity: .5; }
+.db-bars.db-many { gap: 1px; }
+@media (max-width: 480px) { .db-dates { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .db-dates .db-show { grid-column: 1 / -1; } }
