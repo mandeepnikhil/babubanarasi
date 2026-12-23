@@ -19,6 +19,8 @@
     { v: "Sarees", t: "The weaves of Banaras", d: "Fabrics, motifs and techniques", k: "weave weaving motif technique loom weaver craft", u: "shop.html#weaves" },
     { v: "Stays", t: "All stays", d: "By the ghats in Varanasi, and in Sarnath", k: "stay hotel room homestay guest house accommodation book booking ghat sarnath night", u: "stays.html", base: true },
     { v: "Experiences", t: "All experiences", d: "Boats, aarti, food, music, festivals, Sarnath", k: "experience tour things to do activity trip plan itinerary guide", u: "experiences.html", base: true },
+    { v: "Experiences", t: "Plan your days", d: "One, two or four days, with times and costs", k: "itinerary plan trip one day two days slow travel cost budget schedule", u: "experiences.html#plan" },
+    { v: "Experiences", t: "Where to next?", d: "Places close to you that are usually open now", k: "near me nearby location map next place", u: "experiences.html#near-me" },
     { v: "Experiences", t: "Things to do in Varanasi", d: "Guide", k: "things to do itinerary sightseeing ghats temples", u: "things-to-do-in-varanasi.html" },
     { v: "Experiences", t: "What to eat in Varanasi, and when", d: "Guide", k: "food eat street food kachori chaat lassi paan malaiyo", u: "varanasi-food-guide.html" },
     { v: "Experiences", t: "Festivals of Varanasi, month by month", d: "Guide", k: "festival calendar dev deepawali diwali holi mahashivratri chhath", u: "varanasi-festivals.html" },

@@ -1,0 +1,209 @@
+/* ===========================================================
+   BABU BANARASI · PLAN YOUR DAYS + WHAT'S NEAR ME
+   Used on experiences.html (#plan and #near-me).
+
+   EDIT PRICES AND TIMES HERE. Costs are rupees per person, [low, high]:
+     [0, 0] shows "Free", null shows "Ask us" (our own hosted experiences).
+   Hours in PLACES are Banaras time, 24-hour: [[5, 12], [16, 21]] = 5 am-12, 4-9 pm.
+   Location is worked out inside the visitor's browser and never sent to us.
+   =========================================================== */
+(function () {
+  const STYLES = [
+    {
+      id: "packed", name: "One packed day", days: "1 day", pace: "Fast. Up before dawn, back late",
+      who: "You have a single day and want the great sights.",
+      carry: ["Shoes that slip off easily", "A shawl or scarf for temples", "Power bank", "Water bottle", "Small notes for boats and autos", "Government ID"],
+      plan: [["Your day", [
+        ["5:00 am", "Subah-e-Banaras at Assi Ghat", "1 hour", [0, 0], "Chants, a morning raga and the dawn aarti."],
+        ["6:15 am", "Sunrise boat, Assi to Dashashwamedh", "1 to 1.5 hours", [200, 500], "Shared boat. A private one costs more: agree the price before you board."],
+        ["8:00 am", "Kachori and jalebi in the galis", "45 min", [60, 150], "Eat where the queue is."],
+        ["9:00 am", "Kashi Vishwanath darshan", "1.5 to 3 hours", [0, 300], "Free in the general queue. Paid Sugam Darshan is shorter. No phones or bags inside."],
+        ["12:30 pm", "Lunch and a rest", "1.5 hours", [200, 500], "Sit down. You've been up since four."],
+        ["2:30 pm", "Sarnath: Dhamek Stupa and museum", "2.5 hours with travel", [200, 450], "Auto both ways plus entry. The museum is closed on Fridays."],
+        ["5:30 pm", "Ganga aarti at Dashashwamedh", "1.5 hours", [0, 0], "Begins soon after sunset. Come 45 minutes early."],
+        ["7:30 pm", "Tamatar chaat, then a paan", "1 hour", [100, 250], "Around Godowlia, on foot."],
+      ]]],
+    },
+    {
+      id: "relaxed", name: "Two relaxed days", days: "2 days", pace: "Easy. One big thing each half-day",
+      who: "Families, parents and first-time visitors.",
+      carry: ["Shoes that slip off easily", "A shawl or scarf for temples", "Hat and sunscreen", "Any daily medicines", "Water bottle", "Government ID"],
+      plan: [
+        ["Day 1 · The river and the old city", [
+          ["6:00 am", "Sunrise boat along the ghats", "1 to 1.5 hours", [200, 500], "Shared boat. A private one costs more."],
+          ["8:00 am", "Breakfast in the galis", "1 hour", [60, 150], "Kachori-sabzi, jalebi and kulhad chai."],
+          ["9:30 am", "Kashi Vishwanath darshan", "1.5 to 3 hours", [0, 300], "Free in the general queue. Paid Sugam Darshan is shorter."],
+          ["1:00 pm", "Lunch, then rest at your stay", "3 hours", [200, 500], "The city is quieter at noon. So should you be."],
+          ["5:15 pm", "Ganga aarti at Dashashwamedh", "1.5 hours", [0, 0], "From the steps, or from a boat for a calmer view."],
+          ["7:30 pm", "Chaat and paan", "1 hour", [100, 250], "Around Godowlia."],
+        ]],
+        ["Day 2 · Sarnath and the loom", [
+          ["9:00 am", "Sarnath, unhurried", "3.5 hours with travel", [200, 450], "The stupa, the museum (closed Fridays) and the monasteries."],
+          ["1:00 pm", "Lunch", "1 hour", [200, 500], ""],
+          ["3:30 pm", "Inside a weaver's home", "1.5 hours", null, "We take you to a master weaver we know."],
+          ["6:00 pm", "Tea on a quiet ghat", "1 hour", [20, 60], "Assi or Tulsi, and no plan at all."],
+          ["8:00 pm", "Sitar and tabla baithak", "1.5 hours", null, "A small rooftop recital, when our musicians are free."],
+        ]],
+      ],
+    },
+    {
+      id: "slow", name: "Slow Banaras", days: "4 days", pace: "Unhurried. Two things a day, and long pauses",
+      who: "Writers, photographers, couples, and anyone coming back.",
+      carry: ["A book or a notebook", "Comfortable walking shoes", "Cotton layers, and a shawl in winter", "Mosquito repellent", "A cloth bag for the bazaars", "Government ID"],
+      plan: [
+        ["Day 1 · Arrive on the river", [
+          ["4:00 pm", "Walk the ghats, Assi to Dashashwamedh", "2 hours", [0, 0], "About 2.5 km. Stop often."],
+          ["6:00 pm", "Ganga aarti", "1 hour", [0, 0], "Begins soon after sunset."],
+          ["8:00 pm", "Dinner near your stay", "1 hour", [250, 600], ""],
+        ]],
+        ["Day 2 · The old city", [
+          ["6:00 am", "Sunrise boat", "1.5 hours", [200, 500], "Shared boat. A private one costs more."],
+          ["8:30 am", "Breakfast, then get lost in the galis", "3 hours", [60, 200], "Thatheri Bazaar, Chowk, and wherever a lane leads."],
+          ["4:30 pm", "Kal Bhairav, then Panchganga Ghat", "2 hours", [0, 0], "The city's guardian first, then a quieter stretch of river."],
+        ]],
+        ["Day 3 · Silk and song", [
+          ["10:30 am", "Inside a weaver's home", "2 hours", null, "Watch a motif grow, one thread at a time."],
+          ["2:30 pm", "Bharat Kala Bhavan and the BHU campus", "2 hours", [60, 150], "Miniatures, textiles and wide shaded roads. Entry plus an auto."],
+          ["8:00 pm", "Sitar and tabla baithak", "1.5 hours", null, "A small rooftop recital, when our musicians are free."],
+        ]],
+        ["Day 4 · Sarnath, and across the river", [
+          ["7:30 am", "Sarnath in the cool of the morning", "4 hours with travel", [200, 450], "Sit under the trees. The museum opens at 9 and closes on Fridays."],
+          ["2:30 pm", "Ramnagar Fort", "2.5 hours with travel", [200, 450], "The old Maharaja's fort and museum, across the Ganga."],
+          ["6:00 pm", "One last chai at Assi", "As long as you like", [20, 60], ""],
+        ]],
+      ],
+    },
+  ];
+
+  // Straight-line positions, good enough for "what's close". Directions open in Google Maps by name.
+  const PLACES = [
+    { n: "Assi Ghat", at: [25.28904, 83.00697], h: [[4.5, 21]], best: [4.5, 7], d: "45 min", c: [0, 0], x: "Subah-e-Banaras at dawn, chai and conversation by evening." },
+    { n: "Tulsi Ghat", at: [25.29024, 83.00634], h: [[5, 20]], d: "20 min", c: [0, 0], x: "Where Tulsidas is said to have written much of the Ramcharitmanas." },
+    { n: "Chet Singh Ghat", at: [25.29522, 83.00712], h: [[5, 19]], d: "20 min", c: [0, 0], x: "A riverside fort, and a quiet stretch of steps." },
+    { n: "Darbhanga Ghat", at: [25.30522, 83.00954], h: [[5, 20]], d: "15 min", c: [0, 0], x: "One of the most striking facades on the river." },
+    { n: "Dashashwamedh Ghat", at: [25.3070, 83.0103], h: [[5, 21.5]], best: [17, 19.5], d: "1 to 1.5 hours", c: [0, 0], x: "The evening Ganga aarti begins here soon after sunset." },
+    { n: "Man Mandir Ghat", at: [25.3077, 83.0107], h: [[6, 18]], d: "30 min", c: [0, 0], x: "Raja Man Singh's palace above the steps. The observatory inside has a separate ticket." },
+    { n: "Kashi Vishwanath Temple", at: [25.31082, 83.01067], h: [[4, 22]], d: "1.5 to 3 hours", c: [0, 300], x: "Free in the general queue. Leave phones and bags in a locker." },
+    { n: "Scindia Ghat", at: [25.31206, 83.01543], h: [[5, 19]], d: "20 min", c: [0, 0], x: "Look for the Shiva temple leaning into the water." },
+    { n: "Thatheri Bazaar", at: [25.3137, 83.0125], h: [[7, 20]], best: [7, 10], d: "1 hour", c: [60, 200], x: "Brass, sweets, and kachori-jalebi in the morning." },
+    { n: "Panchganga Ghat", at: [25.31502, 83.01798], h: [[5, 19]], d: "30 min", c: [0, 0], x: "Where five rivers are said to meet." },
+    { n: "Kal Bhairav Temple", at: [25.3178, 83.0146], h: [[5, 13], [16.5, 21]], d: "45 min", c: [0, 0], x: "The guardian of the city." },
+    { n: "Namo Ghat", at: [25.32505, 83.0346], h: [[6, 21]], d: "45 min", c: [0, 0], x: "The new northern ghat, with wide steps and giant folded hands." },
+    { n: "Durga Temple", at: [25.28862, 82.99927], h: [[5, 12], [16, 21]], d: "30 min", c: [0, 0], x: "A deep red temple beside its own tank." },
+    { n: "Sankat Mochan Temple", at: [25.28214, 82.99998], h: [[5, 11.5], [16, 21]], d: "45 min", c: [0, 0], x: "Hanuman's temple, founded by Tulsidas. Mind the monkeys." },
+    { n: "Bharat Kala Bhavan", at: [25.27143, 82.99579], h: [[10.5, 17]], shut: [0], d: "1.5 hours", c: [10, 50], x: "The university museum: miniatures, sculpture and old textiles." },
+    { n: "Ramnagar Fort", at: [25.26971, 83.0245], h: [[10, 16.5]], d: "1.5 hours", c: [20, 100], x: "The old Maharaja's fort and museum, across the river." },
+    { n: "Dhamek Stupa, Sarnath", at: [25.38084, 83.02452], h: [[7, 17]], d: "1 hour", c: [25, 50], x: "Where the Buddha gave his first sermon." },
+    { n: "Sarnath Museum", at: [25.37948, 83.02354], h: [[9, 17]], shut: [5], d: "1 hour", c: [5, 25], x: "The Ashoka Lion Capital itself. Closed on Fridays." },
+    { n: "Chaukhandi Stupa, Sarnath", at: [25.37407, 83.02366], h: [[7, 17]], d: "20 min", c: [25, 50], x: "A brick stupa with an octagonal Mughal tower on top." },
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const inr = (n) => "₹" + n.toLocaleString("en-IN");
+  const cost = (c) => (!c ? "Ask us" : c[1] === 0 ? "Free" : c[0] === 0 ? `Free to ${inr(c[1])}` : `${inr(c[0])}–${c[1].toLocaleString("en-IN")}`);
+  const wa = (text) => `https://wa.me/${SITE.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+  /* ---------- Pick your pace ---------- */
+  const box = $("#plan-out"), tabs = $("#plan-tabs");
+  function showStyle(id) {
+    const s = STYLES.find((x) => x.id === id) || STYLES[0];
+    tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === s.id)));
+    const priced = s.plan.flatMap(([, stops]) => stops).filter((x) => x[3]);
+    const lo = priced.reduce((t, x) => t + x[3][0], 0), hi = priced.reduce((t, x) => t + x[3][1], 0);
+    const hosted = s.plan.some(([, stops]) => stops.some((x) => !x[3]));
+    box.innerHTML = `
+      <div class="pl-sum">
+        <p><span>Pace</span>${s.pace}</p>
+        <p><span>Good for</span>${s.who}</p>
+        <p><span>Per person, about</span><strong>${inr(lo)} to ${inr(hi)}</strong>${hosted ? " plus our hosted visits" : ""}</p>
+      </div>
+      ${s.plan.map(([title, stops]) => `
+        <h3 class="pl-day">${title}</h3>
+        <ol class="pl-stops">${stops.map(([t, n, d, c, x]) => `
+          <li><p class="pl-t">${t}</p><div><h4>${n}</h4>${x ? `<p>${x}</p>` : ""}</div><p class="pl-f"><span>${d}</span><span>${cost(c)}</span></p></li>`).join("")}
+        </ol>`).join("")}
+      <div class="pl-carry"><h3>Carry with you</h3><ul>${s.carry.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+      <p class="pl-note">Times follow the sun, so they shift through the year. Costs are our estimate in rupees for Indian visitors and leave out your stay. Entry fees are higher for foreign visitors. Please check prices on the day.</p>
+      <a class="btn btn-maroon" target="_blank" rel="noopener" href="${wa(`Namaste Babu Banarasi! I like the "${s.name}" plan (${s.days}) on your website. Could you help me plan it?\nMy dates: `)}">Plan this with us</a>`;
+  }
+  if (box && tabs) {
+    tabs.innerHTML = STYLES.map((s) => `<button type="button" data-id="${s.id}" aria-pressed="false"><strong>${s.name}</strong><span>${s.days}</span></button>`).join("");
+    tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showStyle(b.dataset.id); });
+    showStyle(STYLES[0].id);
+  }
+
+  /* ---------- What's near me ---------- */
+  const out = $("#near-out"), pick = $("#near-pick"), go = $("#near-go"), msg = $("#near-msg");
+  if (!out || !pick || !go) return;
+
+  const KEY = "bb-visited";
+  let seen = new Set();
+  try { seen = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch (e) {} };
+
+  const km = ([a, b], [c, d]) => {
+    const r = Math.PI / 180, x = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(x));
+  };
+  // Banaras time, wherever the phone thinks it is
+  const now = () => { const t = new Date(Date.now() + 19800000); return { h: t.getUTCHours() + t.getUTCMinutes() / 60, day: t.getUTCDay() }; };
+  const isOpen = (p, t) => !(p.shut || []).includes(t.day) && p.h.some(([a, b]) => t.h >= a && t.h < b - 0.25);
+
+  let from = null, fromName = "";
+  function showNear() {
+    if (!from) return;
+    const t = now();
+    const all = PLACES.filter((p) => p.n !== fromName && !seen.has(p.n)).map((p) => ({ ...p, km: km(from, p.at) * 1.3 })).filter((p) => p.km > 0.08);
+    const open = all.filter((p) => isOpen(p, t));
+    // Nearest first, with a nudge for places that are at their best right now
+    const rank = (p) => p.km - (p.best && t.h >= p.best[0] && t.h < p.best[1] ? 1 : 0);
+    const next = (open.length ? open : all).sort((a, b) => rank(a) - rank(b)).slice(0, 3);
+    const again = seen.size ? `<button type="button" class="near-reset">Start again: forget the ${seen.size} I've seen</button>` : "";
+    if (!next.length) { msg.textContent = "You've seen everything on our list."; out.innerHTML = again; return; }
+    msg.textContent = open.length
+      ? `Usually open now, closest to ${fromName || "you"}:`
+      : `Most places are closed at this hour. Closest to ${fromName || "you"} for the morning:`;
+    out.innerHTML = `<ol class="near-list">${next.map((p) => {
+      const walk = p.km <= 2.5;
+      const far = p.km < 0.95 ? `${Math.max(1, Math.round(p.km * 10)) * 100} m` : `${p.km.toFixed(1)} km`;
+      return `<li>
+        <p class="near-far">About ${far} · ${walk ? `${Math.max(2, Math.round(p.km * 15))} min walk` : "take an auto"}</p>
+        <h3>${p.n}</h3><p>${p.x}</p>
+        <p class="near-facts">Allow ${p.d} · ${cost(p.c)}</p>
+        <p class="near-act"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.n + ", Varanasi")}&travelmode=${walk ? "walking" : "driving"}">Directions ↗</a>
+        <button type="button" data-seen="${p.n}">I'm here, what's next?</button></p></li>`;
+    }).join("")}</ol>${again}`;
+  }
+
+  pick.insertAdjacentHTML("beforeend", PLACES.map((p) => `<option>${p.n}</option>`).join(""));
+  const startAt = (name) => {
+    const p = PLACES.find((x) => x.n === name);
+    if (!p) return;
+    from = p.at; fromName = p.n; pick.value = p.n; showNear();
+  };
+  pick.addEventListener("change", () => startAt(pick.value));
+
+  go.addEventListener("click", () => {
+    if (!navigator.geolocation) { msg.textContent = "This browser can't share a location. Choose where you are from the list."; return; }
+    go.disabled = true; msg.textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition((pos) => {
+      go.disabled = false;
+      const here = [pos.coords.latitude, pos.coords.longitude];
+      if (km(here, [25.3109, 83.0107]) > 25) {
+        from = null; out.innerHTML = "";
+        msg.textContent = "You're not in Banaras yet. Choose a place from the list to see what's around it.";
+        return;
+      }
+      from = here; fromName = ""; pick.value = ""; showNear();
+    }, () => {
+      go.disabled = false;
+      msg.textContent = "We couldn't get your location. Choose where you are from the list instead.";
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  });
+
+  out.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-seen]");
+    if (b) { if (fromName) seen.add(fromName); seen.add(b.dataset.seen); save(); startAt(b.dataset.seen); msg.focus(); return; }
+    if (e.target.closest(".near-reset")) { seen.clear(); save(); showNear(); msg.focus(); }
+  });
+})();

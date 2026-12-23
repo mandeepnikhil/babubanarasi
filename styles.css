@@ -1087,3 +1087,55 @@ h1.v-title { font-size: clamp(2.2rem, 4.6vw, 3.7rem); color: var(--burgundy); fo
 .consent a { color: var(--burgundy, #4a1020); text-decoration: underline; }
 .consent-btns { display: flex; gap: 10px; flex: 0 0 auto; }
 .consent .btn { padding: 10px 16px; font-size: .72rem; }
+
+/* ---------- Pick your pace + where to next ---------- */
+.m-facts.m-facts { font-size: .86rem; letter-spacing: .04em; color: var(--burgundy); margin-bottom: 12px; }
+.day.is-dark .m-facts.m-facts { color: var(--gold-light); }
+.pl-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 900px; margin: 0 auto 44px; }
+.pl-tabs button { font: inherit; color: var(--burgundy); background: transparent; border: 1px solid var(--hair); padding: 18px 14px; cursor: pointer; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.pl-tabs strong { display: block; font-family: var(--serif); font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
+.pl-tabs span { font-size: .84rem; }
+.pl-tabs button:hover { border-color: var(--burgundy); }
+.pl-tabs button[aria-pressed="true"] { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
+.pl-out, .near { max-width: 900px; margin-inline: auto; }
+.pl-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-bottom: 30px; }
+.pl-sum span { display: block; font-size: .84rem; color: var(--muted); }
+.pl-sum strong { font-weight: 500; color: var(--burgundy); }
+.pl-day { margin: 34px 0 6px; font-size: 1.8rem; }
+.pl-stops { list-style: none; }
+.pl-stops li { display: grid; grid-template-columns: 96px 1fr 190px; gap: 24px; padding: 20px 0; border-top: 1px solid var(--hair); }
+.pl-stops h4 { font-weight: 500; font-size: 1.05rem; line-height: 1.4; }
+.pl-stops div p { color: var(--muted); font-size: .96rem; line-height: 1.6; }
+.pl-t { color: var(--burgundy); font-variant-numeric: tabular-nums; }
+.pl-f { text-align: right; font-size: .94rem; line-height: 1.6; }
+.pl-f span { display: block; }
+.pl-f span + span { color: var(--burgundy); font-weight: 500; }
+.pl-carry { margin-top: 30px; padding: 28px 30px; background: var(--ivory-deep); }
+.pl-carry ul { columns: 2; column-gap: 40px; margin: 12px 0 0 18px; }
+.pl-note { color: var(--muted); font-size: .9rem; margin: 24px 0 30px; max-width: 70ch; }
+.near { margin-top: 100px; padding-top: 60px; border-top: 1px solid var(--hair); }
+.near > p:not(.kicker) { margin-top: 16px; max-width: 60ch; color: var(--muted); }
+.near-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 28px 0 8px; }
+.near-ask select { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--hair); padding: 13px 14px; min-width: 220px; max-width: 100%; border-radius: 0; }
+.near .near-msg { color: var(--ink); outline: none; }
+.near-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 26px; }
+.near-list li { display: flex; flex-direction: column; border-top: 1px solid var(--gold); padding-top: 18px; }
+.near-list h3 { margin: 4px 0 8px; }
+.near-list p { font-size: .96rem; line-height: 1.6; }
+.near-far, .near-facts { color: var(--burgundy); }
+.near-facts { margin-top: 10px; }
+.near-act { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.near-act a, .near-act button, .near-reset { font: inherit; font-size: .94rem; background: none; border: 0; padding: 8px 0; color: var(--burgundy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; cursor: pointer; }
+.near-reset { margin-top: 20px; }
+@media (max-width: 760px) {
+  .pl-tabs, .pl-sum, .near-list { grid-template-columns: 1fr; }
+  .pl-tabs button { display: flex; justify-content: space-between; align-items: baseline; text-align: left; }
+  .pl-sum { gap: 14px; }
+  .pl-stops li { grid-template-columns: 1fr; gap: 4px; }
+  .pl-f { text-align: left; }
+  .pl-f span { display: inline; }
+  .pl-f span + span::before { content: " · "; }
+  .pl-carry { padding: 24px 20px; }
+  .pl-carry ul { columns: 1; }
+  .near { margin-top: 70px; }
+}
